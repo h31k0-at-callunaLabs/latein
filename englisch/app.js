@@ -21,6 +21,7 @@ function pickVoice(){if(!VOICES.length)loadVoices();const sel=document.getElemen
 function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const vo=pickVoice();if(vo){u.voice=vo;u.lang=vo.lang}else u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
 try{speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){}
 if(document.getElementById('voice'))document.getElementById('voice').addEventListener('change',e=>{try{localStorage.setItem('englischStimme',e.target.value)}catch(_){}say("Hello! Let's learn English together.")});
+const gear=document.getElementById('gear');if(gear)gear.addEventListener('click',()=>{const p=document.getElementById('vset'),open=p.hidden;p.hidden=!open;gear.setAttribute('aria-expanded',open)});
 loadVoices();
 
 /* ---------- Vokabeln: S. 228 ab „to join“, S. 229 nur fett gedruckte ---------- */

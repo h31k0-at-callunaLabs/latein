@@ -12,6 +12,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-
 .top .in{max-width:900px;margin:0 auto;padding:22px max(4vw,16px) 120px;position:relative;z-index:1}
 .top h1{font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 6px;font-weight:900;text-wrap:balance}
 .top p{margin:0;font-size:18px;opacity:.95}
+.vrow[hidden]{display:none}
+.gear{position:absolute;top:16px;right:max(4vw,16px);width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;cursor:pointer;padding:10px}
+.gear svg{width:24px;height:24px;display:block}
+.gear[aria-expanded=true]{background:#fff;color:var(--g)}
+.top h1{padding-right:56px}
 .vrow{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
 .vrow label{font-weight:800}
 .vrow select{font:inherit;font-size:16px;min-height:40px;max-width:100%;border:0;border-radius:10px;padding:6px 10px;background:#fff;color:#14211a}
