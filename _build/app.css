@@ -111,7 +111,41 @@ button.arrow i{margin-left:auto;font-style:normal;opacity:.55;font-size:.8rem;pa
 .placed.no{border-left-color:var(--bad);background:var(--badbg)}
 .placed.no i{color:var(--bad);opacity:1;font-weight:700;white-space:nowrap;padding-right:.5rem}
 details.loes{margin:.8rem 0}details.loes summary{cursor:pointer;font-weight:700;color:var(--violet);padding:.4rem 0}
-@media (max-width:420px){.box{padding:.9rem .75rem}.diag{gap:.25rem}.mid{max-width:5.2rem;font-size:.72rem;padding:.3rem}.arrow{font-size:.72rem}button.arrow{font-size:.78rem}.tray{grid-template-columns:1fr 1fr}}
+/* Energieniveaudiagramm */
+.nivwrap,[data-niveau],[data-sol]{max-width:34rem;margin:.4rem auto}
+svg.niv{display:block;width:100%;height:auto;font-family:inherit;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.niv path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.niv .ax{stroke:var(--ink);stroke-width:2}
+.niv .dash{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:5 4}
+.niv .lvl{stroke:var(--ink);stroke-width:3.5}
+.niv .hump{stroke:var(--bad);stroke-width:3.5}
+.niv .brA{stroke:var(--bad);stroke-width:2.5}
+.niv .brR{stroke:var(--el);stroke-width:2.5}
+.niv .tx,.niv .tx text{fill:var(--ink);font-size:12.5px;font-weight:700}
+.niv .tA text{fill:var(--bad)}.niv .tR text{fill:var(--el)}
+.niv .nb circle{fill:var(--violet)}.niv .nb text{fill:var(--surface);font-size:13px;font-weight:700}
+.niv .hd,.niv .hd *{cursor:ns-resize;touch-action:none}
+.niv .hd circle{stroke:var(--surface);stroke-width:3}
+.niv .hd path{fill:var(--surface);stroke:none}
+.niv .hP circle{fill:var(--bad)}.niv .hR circle{fill:var(--el)}
+.niv.m-full .nb,.niv.m-full .hd,.niv.m-stell .nb,.niv.m-label .tx,.niv.m-label .hd{display:none}
+.lslots{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.6rem 0}
+.lslot{display:flex;align-items:center;gap:.5rem;border:2px dashed var(--line);border-radius:12px;padding:.35rem .45rem;min-height:3.4rem;background:var(--bg);min-width:0}
+.lslot.armed,.lslot.over{border-color:var(--violet);background:var(--violetbg)}.lslot.over{border-style:solid}
+.lnum{flex:none;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--violet);color:var(--surface);display:grid;place-items:center;font-weight:700}
+.lslot .fill{flex:1;min-width:0}.lslot .empty{color:var(--muted);font-size:.85rem}
+.ltray{display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:.5rem;margin:.6rem 0 1rem;padding:.6rem;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+button.lab{display:flex;align-items:center;gap:.3rem;width:100%;min-height:44px;border:2px solid var(--violet);background:var(--violetbg);color:var(--ink);font:700 .92rem "Atkinson Hyperlegible",sans-serif;text-align:left;padding:.35rem .6rem;border-radius:10px;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button.lab i{margin-left:auto;font-style:normal;opacity:.55;font-size:.8rem;white-space:nowrap}
+.lab.picked{background:var(--violet);color:var(--surface)}
+.lab.dragging{opacity:.35}
+.lab.ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-50%) scale(1.06);box-shadow:0 6px 18px rgba(0,0,0,.3);margin:0}
+.lab.ok{border-color:var(--ok);background:var(--okbg)}.lab.ok i{color:var(--ok);opacity:1;font-size:1.1rem}
+.lab.no{border-color:var(--bad);background:var(--badbg)}.lab.no i{color:var(--bad);opacity:1}
+.stq{font-size:1.15rem}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.vs>div{border:1px solid var(--line);border-radius:10px;padding:.6rem .7rem}
+@media (max-width:420px){.lslots,.vs{grid-template-columns:1fr}.box{padding:.9rem .75rem}.diag{gap:.25rem}.mid{max-width:5.2rem;font-size:.72rem;padding:.3rem}.arrow{font-size:.72rem}button.arrow{font-size:.78rem}.tray{grid-template-columns:1fr 1fr}}
 @media print{
   body{background:#fff;color:#000;font-size:11.5pt}
   .noprint{display:none!important}

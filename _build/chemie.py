@@ -12,10 +12,11 @@ TOPICS = [
  dict(id="t4", file="exo-endo.html", nav="4 exo/endo", title="Exotherm und endotherm", dur="10 Minuten", desc="Wird Energie abgegeben oder aufgenommen?"),
  dict(id="t5", file="diagramme.html", nav="5 Pfeil-Bilder", title="Energieflussdiagramme (Pfeil-Bilder)", dur="15 Minuten", desc="Energie vorher, Vorgang, Energie nachher."),
  dict(id="t6", file="nachweise.html", nav="6 Nachweise", title="Kohlenstoffdioxid und Wasser nachweisen", dur="5 Minuten", desc="Kalkwasserprobe und Watesmopapier."),
+ dict(id="t7", file="niveau.html", nav="7 Energie-Berg", title="Energieniveaudiagramm (der Energie-Berg)", dur="20 Minuten", desc="Neu: Aktivierungsenergie und Reaktionsenthalpie."),
 ]
 EXTRA = [
- dict(id="gem", file="gemischt.html", nav="7 Großes Quiz", title="Großes Quiz: alles gemischt", dur="15 Minuten", desc="Alle Fragen aus allen Themen durcheinander."),
- dict(id="probe", file="probe.html", nav="8 Probe-Arbeit", title="Probe-Arbeit", dur="45 Minuten", desc="Wie die echte Arbeit. Am besten am Montag."),
+ dict(id="gem", file="gemischt.html", nav="8 Großes Quiz", title="Großes Quiz: alles gemischt", dur="15 Minuten", desc="Alle Fragen aus allen Themen durcheinander."),
+ dict(id="probe", file="probe.html", nav="9 Probe-Arbeit", title="Probe-Arbeit", dur="45 Minuten", desc="Wie die echte Arbeit. Am besten am Montag."),
 ]
 STEPS = TOPICS + EXTRA
 
@@ -150,6 +151,42 @@ LESEN = {
 """,
 }
 
+LESEN["t7"] = """
+<div class="box merke"><h3>Das musst du wissen</h3>
+<p>Das Energieniveaudiagramm zeigt, <b>wie hoch die Energie</b> am Anfang, in der Mitte und am Ende einer Reaktion ist. Du kannst es dir wie einen Berg vorstellen: Die Reaktion muss erst über den Berg, bevor sie ablaufen kann.</p>
+<div data-niveau="exo"></div>
+<p class="meta">Aus dem Heft: die Verbrennung von Holz. Die Produkte liegen tiefer als die Edukte. Die Reaktion ist exotherm.</p></div>
+<div class="box"><h3>Die sechs Wörter am Diagramm</h3>
+<ul><li><b>Energieniveau E:</b> die Achse nach oben. Je höher, desto mehr Energie.</li>
+<li><b>Reaktionskoordinate (Reaktionsverlauf):</b> die Achse nach rechts. Links ist der Anfang, rechts das Ende der Reaktion.</li>
+<li><b>Enthalpie der Edukte:</b> die Linie links. So viel Energie steckt am Anfang in den Stoffen.</li>
+<li><b>Enthalpie der Produkte:</b> die Linie rechts. So viel Energie steckt am Ende in den Stoffen.</li>
+<li><b style="color:var(--bad)">Aktivierungsenergie:</b> von der Linie der Edukte bis zur Spitze des Bergs.</li>
+<li><b style="color:var(--el)">Reaktionsenthalpie:</b> von der Linie der Edukte bis zur Linie der Produkte.</li></ul></div>
+<div class="box merke"><h3>Zwei Merksätze aus dem Heft</h3>
+<p>Die <b>Aktivierungsenergie</b> ist die Energie, die hinzugefügt werden muss, damit die Reaktion starten kann.</p>
+<p>Die <b>Reaktionsenthalpie</b> ist die Differenz (der Unterschied) von der Enthalpie der Produkte und Edukte.</p>
+<div class="schema">Reaktionsenthalpie = Enthalpie der Produkte − Enthalpie der Edukte</div>
+<p class="meta">Bei einer exothermen Reaktion ist die Enthalpie der Produkte kleiner als die Enthalpie der Edukte. Beim Ausrechnen kommt dann eine negative Zahl heraus.</p></div>
+<div class="box"><h3>Exotherm oder endotherm? Schau auf die Produkte</h3>
+<div class="vs"><div><p><span class="badge b-exo">exotherm</span><br>Die Produkte liegen <b>tiefer</b> als die Edukte. Energie wird abgegeben.</p><div data-niveau="exo"></div></div>
+<div><p><span class="badge b-endo">endotherm</span><br>Die Produkte liegen <b>höher</b> als die Edukte. Energie wird aufgenommen.</p><div data-niveau="endo"></div></div></div>
+<p>Den Berg gibt es bei beiden. Auch eine exotherme Reaktion braucht am Anfang Aktivierungsenergie.</p></div>
+<div class="box"><h3>Hohe und niedrige Aktivierungsenergie (aus dem Heft)</h3>
+<ul><li><b>Niedrig: Knalldose.</b> Ein kleiner Zündfunke reicht, und die Reaktion startet sofort. Der Berg ist klein.</li>
+<li><b>Hoch: Lagerfeuer.</b> Man muss das Holz lange erwärmen, bis es brennt. Der Berg ist hoch.</li></ul></div>
+<div class="box"><h3>Je zwei Beispiele (Aufgabe 4 im Heft)</h3>
+<div class="tbl"><table><tr><th>exotherm</th><th>endotherm</th></tr>
+<tr><td>Verbrennung von Holz (Lagerfeuer)</td><td>Kaliumiodid in Wasser lösen</td></tr>
+<tr><td>Knalldose</td><td>Zucker karamellisieren (ständige Energiezufuhr)</td></tr></table></div>
+<p class="meta">Weitere exotherme Beispiele: Kerze, Luminol. Lies auch im Buch auf Seite 96 und Seite 157 nach (Aufgabe 3).</p></div>
+<div class="box"><h3>Nicht verwechseln: zwei Diagramme</h3>
+<div class="tbl"><table><tr><th>Energieflussdiagramm</th><th>Energieniveaudiagramm</th></tr>
+<tr><td>Pfeile und ein Kasten</td><td>Zwei Achsen und eine Kurve mit Berg</td></tr>
+<tr><td>Zeigt, <b>welche Energieformen</b> vorher und nachher da sind</td><td>Zeigt, <b>wie hoch die Energie</b> vorher und nachher ist</td></tr>
+<tr><td>Thema 5</td><td>dieses Thema</td></tr></table></div></div>
+"""
+
 CARDS = {
 "t1": [
  ["Was ist eine chemische Reaktion?", "Ein Vorgang, bei dem aus Edukten neue Stoffe mit neuen Eigenschaften entstehen (Produkte). Meistens wird dabei auch Energie umgewandelt."],
@@ -206,6 +243,19 @@ CARDS = {
 ],
 }
 
+CARDS["t7"] = [
+ ["Was ist die Aktivierungsenergie?", "Die Energie, die hinzugefügt werden muss, damit die Reaktion starten kann."],
+ ["Was ist die Reaktionsenthalpie?", "Die Differenz (der Unterschied) von der Enthalpie der Produkte und Edukte."],
+ ["Wie rechnet man die Reaktionsenthalpie aus?", "Reaktionsenthalpie = Enthalpie der Produkte − Enthalpie der Edukte"],
+ ["Was steht an den beiden Achsen im Energieniveaudiagramm?", "Nach oben: Energieniveau E. Nach rechts: Reaktionskoordinate (Reaktionsverlauf)."],
+ ["Woran erkennst du im Energieniveaudiagramm eine exotherme Reaktion?", "Die Produkte liegen tiefer als die Edukte."],
+ ["Woran erkennst du im Energieniveaudiagramm eine endotherme Reaktion?", "Die Produkte liegen höher als die Edukte."],
+ ["Wo liest du die Aktivierungsenergie ab?", "Von der Linie der Edukte bis zur Spitze des Bergs."],
+ ["Beispiel für niedrige Aktivierungsenergie", "Die Knalldose. Ein kleiner Zündfunke reicht."],
+ ["Beispiel für hohe Aktivierungsenergie", "Das Lagerfeuer. Man muss das Holz lange erwärmen."],
+ ["Nenne zwei exotherme und zwei endotherme Beispiele.", "Exotherm: Verbrennung von Holz, Knalldose. Endotherm: Kaliumiodid in Wasser lösen, Zucker karamellisieren."],
+]
+
 # Erste Antwort ist jeweils die richtige; wird in der App gemischt.
 QUIZ = {
 "t1": [
@@ -258,6 +308,22 @@ QUIZ = {
 ],
 }
 
+QUIZ["t7"] = [
+ ["Was zeigt die Achse nach oben im Energieniveaudiagramm?", ["das Energieniveau E", "die Zeit in Sekunden", "die Temperatur in Grad", "die Reaktionskoordinate"], "Nach oben steht das Energieniveau E. Je höher, desto mehr Energie."],
+ ["Was zeigt die Achse nach rechts im Energieniveaudiagramm?", ["die Reaktionskoordinate (den Reaktionsverlauf)", "das Energieniveau E", "die Aktivierungsenergie", "die Menge der Edukte"], "Links ist der Anfang der Reaktion, rechts das Ende."],
+ ["Was ist die Aktivierungsenergie?", ["Die Energie, die hinzugefügt werden muss, damit die Reaktion starten kann.", "Die Energie, die am Ende als Licht abgegeben wird.", "Der Unterschied zwischen der Enthalpie der Produkte und der Edukte.", "Die Energie, die in den Produkten steckt."], "Ohne Aktivierungsenergie kommt die Reaktion nicht über den Berg."],
+ ["Was ist die Reaktionsenthalpie?", ["Der Unterschied zwischen der Enthalpie der Produkte und der Enthalpie der Edukte.", "Die Energie, die zum Starten der Reaktion nötig ist.", "Die Höhe des Bergs.", "Die Temperatur bei der Reaktion."], "Reaktionsenthalpie = Enthalpie der Produkte − Enthalpie der Edukte."],
+ ["Wie rechnet man die Reaktionsenthalpie aus?", ["Enthalpie der Produkte − Enthalpie der Edukte", "Enthalpie der Edukte + Enthalpie der Produkte", "Aktivierungsenergie − Enthalpie der Edukte", "Enthalpie der Produkte + Aktivierungsenergie"], "So steht es im Heft: Produkte minus Edukte."],
+ ["Im Diagramm liegen die Produkte tiefer als die Edukte. Die Reaktion ist …", ["exotherm", "endotherm"], "Am Ende steckt weniger Energie in den Stoffen. Der Rest wurde abgegeben."],
+ ["Im Diagramm liegen die Produkte höher als die Edukte. Die Reaktion ist …", ["endotherm", "exotherm"], "Am Ende steckt mehr Energie in den Stoffen. Sie wurde aufgenommen."],
+ ["Wo liest man die Aktivierungsenergie ab?", ["von der Linie der Edukte bis zur Spitze des Bergs", "von der Linie der Edukte bis zur Linie der Produkte", "von der Spitze des Bergs bis zur Achse unten", "von der Linie der Produkte bis zur Achse unten"], "Die Aktivierungsenergie ist der Weg von den Edukten hinauf bis zur Spitze."],
+ ["Welches Beispiel aus dem Heft hat eine niedrige Aktivierungsenergie?", ["die Knalldose", "das Lagerfeuer"], "Bei der Knalldose reicht ein kleiner Zündfunke."],
+ ["Welches Beispiel aus dem Heft hat eine hohe Aktivierungsenergie?", ["das Lagerfeuer", "die Knalldose"], "Holz muss man lange erwärmen, bis es brennt."],
+ ["Braucht auch eine exotherme Reaktion Aktivierungsenergie?", ["Ja, sie muss auch erst über den Berg.", "Nein, sie startet immer von allein.", "Nur wenn sie leuchtet.", "Nur wenn sie endotherm ist."], "Auch ein Lagerfeuer muss man erst anzünden, obwohl es exotherm ist."],
+ ["Welches Diagramm zeigt Pfeile mit den Energieformen vorher und nachher?", ["das Energieflussdiagramm", "das Energieniveaudiagramm"], "Das Energieniveaudiagramm hat zwei Achsen und eine Kurve mit Berg."],
+ ["Welche zwei Beispiele sind endotherm?", ["Kaliumiodid in Wasser lösen und Zucker karamellisieren", "Lagerfeuer und Knalldose", "Kerze und Luminol", "Knalldose und Kerze"], "Beim Lösen von Kaliumiodid wird es kälter. Beim Karamellisieren muss man ständig Wärme zuführen."],
+]
+
 HEAD = """<!DOCTYPE html>
 <html lang="de">
 <head>
@@ -282,7 +348,7 @@ FOOT = """
 </body>
 </html>
 """
-VER = "16"
+VER = "17"
 
 def nav(cur):
     items = [("../index.html", "← Fächer", None), ("index.html", "🏠 Start", "start")]
@@ -314,7 +380,7 @@ def blatt(sec):
 def main():
     os.makedirs(OUT, exist_ok=True)
     # Start
-    b = '<h1>Chemie</h1>\n<p class="sub">Arbeit am Dienstag, 17.11.</p>\n'
+    b = '<h1>Chemie</h1>\n<p class="sub">Arbeit am Dienstag, 1.12.</p>\n'
     b += '<div class="box merke"><h3>So lernst du</h3><p>Mach die Themen <b>der Reihe nach</b>. Jedes Thema ist eine eigene Seite: erst lesen, dann Karten, dann Quiz. Unten tippst du auf <b>„Fertig ✓“</b>.</p><p class="meta" id="st-left"></p></div>\n'
     for i, s in enumerate(STEPS):
         b += f'<a class="step" data-step="{s["id"]}" href="{s["file"]}"><span class="num">{i+1}</span><span class="stxt"><b>{s["title"]}</b><span class="meta"> · {s["dur"]}</span><br><span class="meta">{s["desc"]}</span></span></a>\n'
@@ -332,11 +398,15 @@ def main():
         if t == "t5":
             b += part(3, "Pfeil-Bilder bauen", "Bau das Pfeil-Bild selbst: Zieh die Pfeile mit dem Finger an die richtige Stelle. Dann tippe auf „Prüfen“. Die ersten sechs Bilder kennst du aus dem Heft, danach kommen acht neue Beispiele.") + '<div class="picker" id="b-pick"></div>\n<div class="box" id="b-area"></div>\n'
             n = 4
+        if t == "t7":
+            b += part(3, "Diagramm beschriften", "Welches Wort gehört zu welcher Zahl? Zieh die Wörter in die Felder. Dann tippe auf „Prüfen“.") + '<div class="box" id="niv-label"></div>\n'
+            b += part(4, "Diagramm selbst einstellen", "Hier baust du das Diagramm selbst. Das ist wie „Zeichne ein Energieniveaudiagramm“ in der Arbeit.") + '<div class="box" id="niv-stell"></div>\n'
+            n = 5
         b += part(n, "Quiz", "Tippe auf die richtige Antwort.") + '<div id="quiz"></div>\n'
         b += nextbtn(i)
         write(s["file"], page(t, s["title"], b))
     # Großes Quiz
-    b = '<h1>Großes Quiz</h1>\n<p class="hint">Alle Fragen aus allen Themen, bunt gemischt. Ziel: höchstens 4 Fehler.</p>\n<div id="quiz"></div>\n' + nextbtn(len(TOPICS))
+    b = '<h1>Großes Quiz</h1>\n<p class="hint">Alle Fragen aus allen Themen, bunt gemischt. Ziel: höchstens 5 Fehler.</p>\n<div id="quiz"></div>\n' + nextbtn(len(TOPICS))
     write("gemischt.html", page("gem", "Großes Quiz", b))
     # Probe-Arbeit und Blatt
     def tools(): return '<div class="row noprint"><button class="btn ghost" data-sol>Lösungen zeigen</button><button class="btn" data-print="0">Drucken</button><button class="btn ghost" data-print="1">Mit Lösungen drucken</button></div>\n'

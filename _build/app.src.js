@@ -179,6 +179,147 @@ ${s.typ?`<p><b>Der Vorgang ist …</b></p><div class="seg"><button data-t="exo" 
   render();
 }
 
+/* ===== Energieniveaudiagramm ===== */
+function nivBuild(mode){
+  const b=(c,n)=>`<g class="nb ${c}"><circle r="12"/><text y="4.5" text-anchor="middle">${n}</text></g>`;
+  return `<svg class="niv m-${mode}" viewBox="0 0 500 300" role="img" aria-label="Energieniveaudiagramm">
+<path class="ax" d="M40 270V22M34 31l6-10 6 10M40 270H360M351 264l10 6-10 6"/>
+<path class="dash"/><path class="lvl"/><path class="hump"/><path class="brA"/><path class="brR"/>
+<text class="tx t1" x="52" y="30">Energieniveau E</text>
+<text class="tx t2" x="362" y="291" text-anchor="end">Reaktionskoordinate (Reaktionsverlauf)</text>
+<g class="tx tE"><text>Enthalpie der</text><text y="14">Edukte</text></g>
+<g class="tx tP"><text>Enthalpie der</text><text y="14">Produkte</text></g>
+<g class="tx tA"><text>Aktivierungs-</text><text y="14">energie</text></g>
+<g class="tx tR"><text>Reaktions-</text><text y="14">enthalpie</text></g>
+<g class="nb b1" transform="translate(62 30)"><circle r="12"/><text y="4.5" text-anchor="middle">1</text></g>
+<g class="nb b2" transform="translate(384 270)"><circle r="12"/><text y="4.5" text-anchor="middle">2</text></g>
+${b("b3",3)}${b("b4",4)}${b("b5",5)}${b("b6",6)}
+<g class="hd hP"><circle r="17"/><path d="M0 -9l5 6h-10zM0 9l5 -6h-10z"/></g>
+<g class="hd hR"><circle r="17"/><path d="M0 -9l5 6h-10zM0 9l5 -6h-10z"/></g>
+</svg>`;
+}
+function nivSet(svg,o){
+  const {yE,yP,yPr}=o,q=s=>svg.querySelector(s),tr=(s,x,y)=>q(s).setAttribute("transform",`translate(${x} ${y})`);
+  q(".dash").setAttribute("d",`M150 ${yE}H402M200 ${yP}H367M345 ${yPr}H402`);
+  q(".lvl").setAttribute("d",`M55 ${yE}H150M250 ${yPr}H345`);
+  q(".hump").setAttribute("d",`M150 ${yE}C178 ${yE} 172 ${yP} 200 ${yP}C228 ${yP} 222 ${yPr} 250 ${yPr}`);
+  q(".brA").setAttribute("d",`M358 ${yP}h10M363 ${yP}V${yE}M358 ${yE}h10`);
+  q(".brR").setAttribute("d",`M393 ${yE}h10M398 ${yE}V${yPr}M393 ${yPr}h10`);
+  tr(".tE",58,yE+17);tr(".tP",256,yPr+17);tr(".tA",410,yP+14);
+  tr(".tR",410,Math.max((yE+yPr)/2-4,yP+46));
+  tr(".b3",100,yE+20);tr(".b4",298,yPr+20);tr(".b5",380,(yP+yE)/2);tr(".b6",420,(yE+yPr)/2);
+  tr(".hP",200,yP);tr(".hR",340,yPr);
+}
+const NIV={exo:{yE:150,yP:60,yPr:215},endo:{yE:205,yP:60,yPr:120}};
+$$("[data-niveau]").forEach(el=>{el.innerHTML=nivBuild("full");nivSet(el.firstElementChild,NIV[el.dataset.niveau])});
+
+function tapSafe(el,fn){let t=null,last=0;const run=e=>{const n=Date.now();if(n-last<450)return;last=n;fn(e)};
+  el.addEventListener("click",e=>{clearTimeout(t);run(e)});
+  el.addEventListener("pointerup",e=>{if(e.pointerType==="mouse")return;clearTimeout(t);t=setTimeout(()=>run(e),280)})}
+function dragChip(el,o){
+  el.addEventListener("pointerdown",e=>{
+    if(e.button>0)return;const sx=e.clientX,sy=e.clientY;let moved=false,ghost=null;
+    try{el.setPointerCapture(e.pointerId)}catch(_){}
+    const at=(x,y)=>o.zones().find(z=>{const r=z.getBoundingClientRect();return x>=r.left-4&&x<=r.right+4&&y>=r.top-4&&y<=r.bottom+4});
+    const over=z=>o.zones().forEach(x=>x.classList.toggle("over",x===z));
+    const move=ev=>{if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<8)return;
+      if(!moved){moved=true;ghost=el.cloneNode(true);ghost.classList.add("ghost");ghost.style.width=el.offsetWidth+"px";document.body.appendChild(ghost);el.classList.add("dragging")}
+      ghost.style.left=ev.clientX+"px";ghost.style.top=ev.clientY+"px";over(at(ev.clientX,ev.clientY));ev.preventDefault()};
+    const end=ev=>{el.removeEventListener("pointermove",move);el.removeEventListener("pointerup",end);el.removeEventListener("pointercancel",end);
+      if(ghost)ghost.remove();el.classList.remove("dragging");over(null);
+      if(ev.type==="pointercancel")return;
+      if(!moved){o.tap();return}
+      o.drop(at(ev.clientX,ev.clientY)||null)};
+    el.addEventListener("pointermove",move);el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end);
+  });
+  el.addEventListener("click",e=>{if(e.detail===0)o.tap()});
+}
+
+/* Diagramm beschriften */
+function mountLabel(A){
+  const LAB={1:"Energieniveau E",2:"Reaktionskoordinate",3:"Enthalpie der Edukte",4:"Enthalpie der Produkte",5:"Aktivierungsenergie",6:"Reaktionsenthalpie"};
+  const ROUNDS=[{k:"exo",name:"Diagramm 1"},{k:"endo",name:"Diagramm 2"}];
+  let r=0,asg,picked,typ,checked,order;
+  const reset=()=>{asg={};picked=null;typ=null;checked=false;order=shuffle([1,2,3,4,5,6])};
+  const slots=()=>[...A.querySelectorAll(".lslot")];
+  function unmark(){if(checked){checked=false;A.querySelector("[data-fb]").innerHTML=""}}
+  function put(k,n){for(const m in asg)if(asg[m]===k)delete asg[m];if(n)asg[n]=k;picked=null;unmark();paint()}
+  function paint(){
+    slots().forEach(s=>{const n=s.dataset.n,k=asg[n];const st=checked&&k?(String(k)===n?" ok":" no"):"";
+      s.querySelector(".fill").innerHTML=k?`<button class="lab placed${st}" data-k="${k}">${LAB[k]}<i aria-hidden="true">${st===" ok"?"✓":st===" no"?"falsch ✕":"✕"}</i></button>`:'<span class="empty">hierhin ziehen</span>';
+      s.classList.toggle("armed",!!picked&&!k)});
+    A.querySelectorAll(".lslot .lab").forEach(el=>{const k=+el.dataset.k;dragChip(el,{zones:slots,tap:()=>put(k,null),drop:z=>put(k,z?z.dataset.n:null)})});
+    const used=new Set(Object.values(asg));
+    const tray=A.querySelector(".ltray");
+    tray.innerHTML=order.filter(k=>!used.has(k)).map(k=>`<button class="lab${picked===k?" picked":""}" data-k="${k}">${LAB[k]}</button>`).join("")||'<span class="meta">Alle Wörter sind gesetzt. Tippe auf „Prüfen“.</span>';
+    tray.querySelectorAll(".lab").forEach(el=>{const k=+el.dataset.k;dragChip(el,{zones:slots,tap:()=>{picked=picked===k?null:k;paint()},drop:z=>{if(z)put(k,z.dataset.n)}})});
+    A.querySelector("[data-tip]").textContent=picked?"Tippe jetzt auf das Feld mit der richtigen Zahl.":"";
+  }
+  function render(){
+    const R=ROUNDS[r];
+    A.innerHTML=`<h3>${R.name} von ${ROUNDS.length}</h3>
+<div class="nivwrap"></div>
+<p class="hint">👆 <b>Zieh jedes Wort in das Feld mit der passenden Zahl.</b> Falsch gesetzt? Tippe das Wort an, dann ist es wieder frei.</p>
+<div class="lslots">${[1,2,3,4,5,6].map(n=>`<div class="lslot" data-n="${n}" role="button" tabindex="0" aria-label="Feld ${n}"><span class="lnum">${n}</span><span class="fill"></span></div>`).join("")}</div>
+<p class="meta" data-tip aria-live="polite"></p>
+<div class="ltray" aria-label="Wörter zum Ziehen"></div>
+<p><b>Diese Reaktion ist …</b></p><div class="seg"><button data-t="exo" aria-pressed="false">exotherm</button><button data-t="endo" aria-pressed="false">endotherm</button></div>
+<div class="row"><button class="btn" data-check>Prüfen</button></div><div data-fb></div>`;
+    const w=A.querySelector(".nivwrap");w.innerHTML=nivBuild("label");nivSet(w.firstElementChild,NIV[R.k]);
+    slots().forEach(s=>tapSafe(s,e=>{if(e.target.closest&&e.target.closest(".lab"))return;if(picked&&!asg[s.dataset.n])put(picked,s.dataset.n)}));
+    A.querySelectorAll(".seg button").forEach(b=>tapSafe(b,()=>{typ=b.dataset.t;A.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b))}));
+    tapSafe(A.querySelector("[data-check]"),check);
+    paint();
+  }
+  function check(){
+    const R=ROUNDS[r],msgs=[];
+    const empty=[1,2,3,4,5,6].filter(n=>!asg[n]).length,wrong=[1,2,3,4,5,6].filter(n=>asg[n]&&asg[n]!==n).length;
+    if(empty)msgs.push(empty===1?"Ein Feld ist noch leer.":`${empty} Felder sind noch leer.`);
+    if(wrong)msgs.push(wrong===1?"Ein Wort steht falsch (rot). Tippe es an und setz es neu.":`${wrong} Wörter stehen falsch (rot). Tippe sie an und setz sie neu.`);
+    if(typ!==R.k)msgs.push(typ?(R.k==="exo"?"Schau auf die Produkte: Sie liegen tiefer als die Edukte. Es wird also Energie abgegeben.":"Schau auf die Produkte: Sie liegen höher als die Edukte. Es wird also Energie aufgenommen."):"Entscheide noch: exotherm oder endotherm?");
+    const ok=!msgs.length;checked=true;picked=null;paint();
+    const why=R.k==="exo"?"Die Produkte liegen tiefer als die Edukte. Energie wird abgegeben: exotherm.":"Die Produkte liegen höher als die Edukte. Energie wird aufgenommen: endotherm.";
+    A.querySelector("[data-fb]").innerHTML=`<div class="fb ${ok?"right":"wrong"}"><b>${ok?"Alles richtig! 🎉":"Noch nicht ganz."}</b>${ok?`<p style="margin-bottom:0">${why}</p>`:"<ul>"+msgs.map(m=>`<li>${m}</li>`).join("")+"</ul>"}</div>${ok?(r<ROUNDS.length-1?'<div class="row"><button class="btn" data-nextl>Nächstes Diagramm →</button></div>':'<p><b>Beide Diagramme geschafft.</b> Weiter geht es unten.</p>'):`<details class="loes"><summary>Ich komme nicht weiter: Lösung ansehen</summary><div data-sol></div><p>${why}</p></details>`}`;
+    const s=A.querySelector("[data-sol]");if(s){s.innerHTML=nivBuild("full");nivSet(s.firstElementChild,NIV[R.k])}
+    const n=A.querySelector("[data-nextl]");if(n)tapSafe(n,()=>{r++;reset();render();if(A.scrollIntoView)A.scrollIntoView({block:"start"})});
+  }
+  reset();render();
+}
+
+/* Diagramm selbst einstellen */
+function mountStell(A){
+  const YE=165,T=[
+   {q:"Stell eine <b>exotherme</b> Reaktion ein.",ok:s=>s.yPr>YE+12,no:"Bei einer exothermen Reaktion liegen die Produkte <b>tiefer</b> als die Edukte. Zieh den blauen Punkt nach unten.",why:"Die Produkte liegen tiefer als die Edukte. Die Energie dazwischen wird abgegeben."},
+   {q:"Stell eine <b>endotherme</b> Reaktion ein.",ok:s=>s.yPr<YE-12,no:"Bei einer endothermen Reaktion liegen die Produkte <b>höher</b> als die Edukte. Zieh den blauen Punkt nach oben.",why:"Die Produkte liegen höher als die Edukte. Diese Energie wurde aufgenommen."},
+   {q:"Stell eine exotherme Reaktion mit <b>niedriger Aktivierungsenergie</b> ein. So ist es bei der Knalldose.",ok:s=>s.yPr>YE+12&&YE-s.yP<=45,no:"Zwei Dinge müssen stimmen: Die Produkte liegen tiefer als die Edukte (blauer Punkt nach unten). Und der Berg ist nur ein kleiner Hügel (roter Punkt nach unten).",why:"Der Berg ist klein. Ein kleiner Zündfunke reicht, damit die Reaktion startet."},
+   {q:"Stell eine exotherme Reaktion mit <b>hoher Aktivierungsenergie</b> ein. So ist es beim Lagerfeuer.",ok:s=>s.yPr>YE+12&&YE-s.yP>=90,no:"Zwei Dinge müssen stimmen: Die Produkte liegen tiefer als die Edukte (blauer Punkt nach unten). Und der Berg ist hoch (roter Punkt weit nach oben).",why:"Der Berg ist hoch. Man muss viel Energie hinzufügen, bis die Reaktion startet."}];
+  let i=0,s,svg;
+  const clamp=()=>{s.yPr=Math.max(70,Math.min(228,s.yPr));s.yP=Math.max(25,Math.min(Math.min(YE,s.yPr)-14,s.yP))};
+  function render(){
+    s={yE:YE,yP:YE-65,yPr:YE};
+    A.innerHTML=`<h3>Aufgabe ${i+1} von ${T.length}</h3><p class="stq">${T[i].q}</p>
+<p class="hint">👆 Zieh den <b>blauen Punkt</b> (Produkte) und den <b>roten Punkt</b> (Berg) mit dem Finger nach oben oder unten.</p>
+<div class="nivwrap"></div>
+<div class="row stbtn"><button class="btn ghost small" data-m="yPr,-12">Produkte ▲</button><button class="btn ghost small" data-m="yPr,12">Produkte ▼</button><button class="btn ghost small" data-m="yP,-12">Berg ▲</button><button class="btn ghost small" data-m="yP,12">Berg ▼</button></div>
+<div class="row"><button class="btn" data-check>Prüfen</button></div><div data-fb></div>`;
+    const w=A.querySelector(".nivwrap");w.innerHTML=nivBuild("stell");svg=w.firstElementChild;nivSet(svg,s);
+    const upd=()=>{clamp();nivSet(svg,s);A.querySelector("[data-fb]").innerHTML=""};
+    [["hR","yPr"],["hP","yP"]].forEach(([c,key])=>{const el=svg.querySelector("."+c);
+      el.addEventListener("touchstart",e=>e.preventDefault(),{passive:false});
+      el.addEventListener("pointerdown",e=>{try{el.setPointerCapture(e.pointerId)}catch(_){}
+        const mv=ev=>{const r=svg.getBoundingClientRect();s[key]=Math.round((ev.clientY-r.top)*300/r.height);upd();ev.preventDefault()};
+        const up=()=>{el.removeEventListener("pointermove",mv);el.removeEventListener("pointerup",up);el.removeEventListener("pointercancel",up)};
+        el.addEventListener("pointermove",mv);el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up)})});
+    A.querySelectorAll("[data-m]").forEach(b=>tapSafe(b,()=>{const [k,d]=b.dataset.m.split(",");s[k]+=+d;upd()}));
+    tapSafe(A.querySelector("[data-check]"),()=>{const ok=T[i].ok(s);
+      A.querySelector("[data-fb]").innerHTML=`<div class="fb ${ok?"right":"wrong"}"><b>${ok?"Richtig! 🎉":"Noch nicht ganz."}</b> ${ok?T[i].why:T[i].no}</div>${ok?(i<T.length-1?'<div class="row"><button class="btn" data-nexts>Nächste Aufgabe →</button></div>':'<p><b>Alle vier Aufgaben geschafft.</b> Weiter geht es unten mit dem Quiz.</p>'):""}`;
+      const n=A.querySelector("[data-nexts]");if(n)tapSafe(n,()=>{i++;render();if(A.scrollIntoView)A.scrollIntoView({block:"start"})})});
+  }
+  render();
+}
+if($("#niv-label"))mountLabel($("#niv-label"));
+if($("#niv-stell"))mountStell($("#niv-stell"));
+
 if($("#cards")&&D.cards[page])mountCards($("#cards"),D.cards[page]);
 if($("#quiz")){const list=page==="gem"?D.topics.flatMap(t=>D.quiz[t]):D.quiz[page];if(list)mountQuiz($("#quiz"),list,"chem-q-"+page)}
 if($("#b-area"))mountBau();
