@@ -43,7 +43,7 @@ h1+h2.part,.crumb+h1+h2.part{border-top:0}
 .tbl{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:.97rem}
 td,th{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
-.e-chem{--c:var(--chem);--cb:var(--chembg)}.e-th{--c:var(--th);--cb:var(--thbg)}.e-st{--c:var(--st);--cb:var(--stbg)}
+.e-ak{--c:var(--bad);--cb:var(--badbg)}.e-chem{--c:var(--chem);--cb:var(--chembg)}.e-th{--c:var(--th);--cb:var(--thbg)}.e-st{--c:var(--st);--cb:var(--stbg)}
 .e-el{--c:var(--el);--cb:var(--elbg)}.e-be{--c:var(--be);--cb:var(--bebg)}.e-sc{--c:var(--sc);--cb:var(--scbg)}
 .tag{background:var(--cb);border-left:4px solid var(--c);padding:0 .4rem;display:inline-block}
 .diag{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:.4rem;align-items:center;margin:.6rem 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}

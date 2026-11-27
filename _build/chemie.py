@@ -175,6 +175,13 @@ LESEN["t7"] = """
 <div class="box"><h3>Hohe und niedrige Aktivierungsenergie (aus dem Heft)</h3>
 <ul><li><b>Niedrig: Knalldose.</b> Ein kleiner Zündfunke reicht, und die Reaktion startet sofort. Der Berg ist klein.</li>
 <li><b>Hoch: Lagerfeuer.</b> Man muss das Holz lange erwärmen, bis es brennt. Der Berg ist hoch.</li></ul></div>
+<div class="box"><h3>Die Aktivierungsenergie im Pfeil-Bild (aus dem Heft)</h3>
+<p>Im Energieflussdiagramm für die Verbrennung von Holz gibt es jetzt zwei <b style="color:var(--bad)">rote Pfeile</b> für die Aktivierungsenergie:</p>
+<div data-diag="holzak"></div>
+<p><span class="badge b-exo">exotherm</span></p>
+<ul><li><b>Links:</b> Die Aktivierungsenergie wird am Anfang hinzugefügt, damit die Reaktion starten kann. Beim Lagerfeuer ist das der Zündfunke.</li>
+<li><b>Rechts:</b> Diese Energie wird bei der Reaktion wieder frei. Deshalb steht sie auch bei „nachher“.</li></ul>
+<p>Im Energie-Berg ist das der Weg hinauf zur Spitze und auf der anderen Seite wieder hinunter.</p></div>
 <div class="box"><h3>Je zwei Beispiele (Aufgabe 4 im Heft)</h3>
 <div class="tbl"><table><tr><th>exotherm</th><th>endotherm</th></tr>
 <tr><td>Verbrennung von Holz (Lagerfeuer)</td><td>Kaliumiodid in Wasser lösen</td></tr>
@@ -251,6 +258,7 @@ CARDS["t7"] = [
  ["Woran erkennst du im Energieniveaudiagramm eine exotherme Reaktion?", "Die Produkte liegen tiefer als die Edukte."],
  ["Woran erkennst du im Energieniveaudiagramm eine endotherme Reaktion?", "Die Produkte liegen höher als die Edukte."],
  ["Wo liest du die Aktivierungsenergie ab?", "Von der Linie der Edukte bis zur Spitze des Bergs."],
+ ["Was steht in den roten Pfeilen im Energieflussdiagramm (Verbrennung von Holz)?", "Die Aktivierungsenergie. Links wird sie hinzugefügt, rechts wird sie wieder frei."],
  ["Beispiel für niedrige Aktivierungsenergie", "Die Knalldose. Ein kleiner Zündfunke reicht."],
  ["Beispiel für hohe Aktivierungsenergie", "Das Lagerfeuer. Man muss das Holz lange erwärmen."],
  ["Nenne zwei exotherme und zwei endotherme Beispiele.", "Exotherm: Verbrennung von Holz, Knalldose. Endotherm: Kaliumiodid in Wasser lösen, Zucker karamellisieren."],
@@ -348,7 +356,7 @@ FOOT = """
 </body>
 </html>
 """
-VER = "17"
+VER = "18"
 
 def nav(cur):
     items = [("../index.html", "← Fächer", None), ("index.html", "🏠 Start", "start")]

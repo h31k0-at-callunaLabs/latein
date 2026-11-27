@@ -21,7 +21,7 @@ if(page==="start"){paintDone();$("#st-reset").onclick=()=>{DONE.clear();saveDone
 const cur=$("nav [aria-current]");if(cur&&cur.scrollIntoView)try{cur.scrollIntoView({inline:"center",block:"nearest"})}catch(e){}
 
 /* Pfeil-Bilder */
-const E={ed:["Enthal\u00adpie der Edukte","chem"],pr:["Enthal\u00adpie der Pro\u00addukte","chem"],th:["ther\u00admische Ener\u00adgie","th"],st:["Strah\u00adlungs\u00adener\u00adgie","st"],el:["elek\u00adtrische Ener\u00adgie","el"],be:["Bewe\u00adgungs\u00adener\u00adgie","be"],sc:["Schall\u00adener\u00adgie","sc"]};
+const E={ak:["Aktivierungs\u00adenergie","ak"],ed:["Enthal\u00adpie der Edukte","chem"],pr:["Enthal\u00adpie der Pro\u00addukte","chem"],th:["ther\u00admische Ener\u00adgie","th"],st:["Strah\u00adlungs\u00adener\u00adgie","st"],el:["elek\u00adtrische Ener\u00adgie","el"],be:["Bewe\u00adgungs\u00adener\u00adgie","be"],sc:["Schall\u00adener\u00adgie","sc"]};
 const ORDER=["ed","pr","th","st","el","be","sc"];
 function diag(pre,mid,post){const a=k=>`<div class="arrow e-${E[k][1]}">${E[k][0]}</div>`;
   return `<div class="diag"><div class="col">${pre.map(a).join("")}</div><div class="mid">${mid}</div><div class="col">${post.map(a).join("")}</div></div>`}
@@ -43,6 +43,7 @@ const SC=[
 ];
 const DG=Object.fromEntries(SC.map(s=>[s.id,[s.pre,s.mid,s.post]]));
 DG.wunder=[["ed","th"],"Chemische Reaktion (Ver\u00adbrennung)",["pr","th","st","sc"]];
+DG.holzak=[["ak","ed"],"Chemische Reaktion (Ver\u00adbrennung)",["ak","st","th","pr"]];
 DG.kuehl=[["ed","th"],"Löse\u00advorgang",["pr"]];
 $$("[data-diag]").forEach(el=>{const d=DG[el.dataset.diag];if(d)el.innerHTML=diag(...d)});
 
