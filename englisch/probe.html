@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>Probe-Test – Englisch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Nunito:wght@400;700;800;900&display=swap">
+<link rel="stylesheet" href="app.css?v=1">
+</head>
+<body data-page="probetest">
+<nav class="noprint" aria-label="Themen"><div class="wrap">
+  <a href="../index.html">← Fächer</a>
+  <a href="index.html">🏠 Start</a>
+  <a href="vokabeln.html">1 Vokabeln</a>
+  <a href="if-saetze.html">2 if-Sätze</a>
+  <a href="probe.html" aria-current="page">Probe-Test</a>
+</div></nav>
+<header class="top">
+  <div class="in">
+    <h1>Englisch</h1>
+    <p>Theme 2: Welcome to Wales!</p>
+    <div class="vrow"><label for="voice">Stimme</label><select id="voice"><option value="">Standard</option></select><button class="say vtest" data-say="Hello! Let's learn English together." aria-label="Stimme testen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button></div>
+  </div>
+  <svg viewBox="0 0 900 130" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 80 Q120 20 260 70 T520 60 T900 50 V130 H0Z" fill="#2fa35d"/>
+    <g fill="#e9efe9">
+      <rect x="640" y="20" width="70" height="60"/><rect x="625" y="0" width="22" height="80"/><rect x="703" y="0" width="22" height="80"/>
+      <rect x="625" y="-6" width="6" height="8"/><rect x="633" y="-6" width="6" height="8"/><rect x="641" y="-6" width="6" height="8"/>
+      <rect x="703" y="-6" width="6" height="8"/><rect x="711" y="-6" width="6" height="8"/><rect x="719" y="-6" width="6" height="8"/>
+    </g>
+    <path d="M665 80 v-22 a10 10 0 0 1 20 0 v22z" fill="#00843d"/>
+    <path d="M0 100 Q200 60 420 95 T900 85 V130 H0Z" fill="#ffffff"/>
+  </svg>
+</header>
+
+<main class="wrap">
+  <section id="v-probetest">
+    <h2>Probetest</h2>
+    <p>20 Aufgaben: 8 Vokabeln schreiben, 4 Lückensätze, 6 if-Sätze mit Verben und 2 Fehler finden. Falsche Aufgaben kommen nicht nochmal – am Ende siehst du, was du noch üben solltest.</p>
+    <button class="main red" data-run="test">Probetest starten</button>
+  </section>
+
+  <section id="round" class="hide" aria-live="polite"></section>
+</main>
+<script src="app.js?v=1"></script>
+</body>
+</html>
