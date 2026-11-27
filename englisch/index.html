@@ -203,7 +203,12 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const sayBtn=t=>`<button class="say" data-say="${esc(t)}" aria-label="Vorlesen">${SPK}</button>`;
-function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';const vo=speechSynthesis.getVoices().find(v=>/^en[-_]US/i.test(v.lang));if(vo)u.voice=vo;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+/* gute US-Stimme wählen; macOS listet auch Spaß-Stimmen (Albert, Bad News, Zarvox …), die klingen kaputt */
+const BADV=/\b(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Junior|Ralph|Kathy|Fred|Hysterical|Deranged|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley)\b/i;
+function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]US/i.test(v.lang)&&!BADV.test(v.name));
+  const sc=v=>(/Premium|Enhanced|Erweitert/i.test(v.name)?4:0)+(/Samantha|Ava|Allison|Susan|Zoe|Evan|Nathan|Tom|Alex|Siri/i.test(v.name)?2:0)+(/Google|Microsoft/i.test(v.name)?1:0);
+  return vs.sort((a,b)=>sc(b)-sc(a))[0]||null}catch(e){return null}}
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';const vo=pickVoice();if(vo)u.voice=vo;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
 
 /* ---------- Vokabeln: S. 228 ab „to join“, S. 229 nur fett gedruckte ---------- */
 const V=[
