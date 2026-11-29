@@ -191,13 +191,16 @@ function feedback(it,ok,html){
 }
 const K={
  card(it){
-  $('#q').innerHTML=`<p class="sub">Denk an die Bedeutung, dann tippe auf die Karte.</p><button class="flip" id="fl">${esc(it.front)}</button><div class="row">${sayBtn(it.say)}<span class="sub" style="align-self:center">Vorlesen</span></div>`;
-  $('#fl').onclick=()=>{
-   $('#fl').innerHTML=`${esc(it.back)}<small>${esc(it.ex)}</small>`;$('#fl').onclick=null;
-   $('#act').innerHTML='<button class="main" id="y">Wusste ich</button><button class="sec" id="n">Noch nicht</button>';
-   $('#y').onclick=()=>{record(it,true);R.i++;draw()};
-   $('#n').onclick=()=>{record(it,false);R.i++;draw()};
+  $('#q').innerHTML=`<p class="sub">Denk an die Bedeutung, dann tippe auf die Karte oder auf „Umdrehen“.</p><button class="flip" id="fl" type="button">${esc(it.front)}</button><div class="row">${sayBtn(it.say)}<span class="sub" style="align-self:center">Vorlesen</span></div>`;
+  $('#act').innerHTML='<button class="main" id="turn" type="button">Umdrehen</button>';
+  let turned=false;
+  const flip=()=>{if(turned)return;turned=true;
+   $('#fl').innerHTML=`${esc(it.back)}<small>${esc(it.ex)}</small>`;
+   $('#act').innerHTML='<button class="main" id="y" type="button">Wusste ich</button><button class="sec" id="n" type="button">Noch nicht</button>';
+   $('#y').addEventListener('click',()=>{record(it,true);R.i++;draw()});
+   $('#n').addEventListener('click',()=>{record(it,false);R.i++;draw()});
   };
+  $('#fl').addEventListener('click',flip);$('#turn').addEventListener('click',flip);
  },
  mc(it){
   const p=it.prompt?`<p class="prompt${it.sent?' sent':''}">${esc(it.prompt)}${it.sayP?' '+sayBtn(it.sayP):''}</p>`:'';

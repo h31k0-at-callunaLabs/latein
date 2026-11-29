@@ -3,9 +3,11 @@
    PICTURE: walisische Hügel mit Burg im Kopfband
    COLOUR and TYPE: Wales-Grün als Fläche, Weiß, Drachenrot als Akzent; Nunito
    LAYOUT: Startseite mit drei großen Themen-Karten, jedes Thema eine eigene Seite */
-:root{color-scheme:light dark;--surface:light-dark(#ffffff,#1F1B2E);--muted:light-dark(#5C5675,#A8A1C0);--violet:light-dark(#4E3D96,#B4A6F0);--navline:light-dark(#D7D2E6,#38324F);--okc:light-dark(#2C7A4B,#7DD19E);--bg:light-dark(#ffffff,#0f1712);--ink:light-dark(#14211a,#eef4ef);--soft:light-dark(#f1f6f2,#18241c);--line:light-dark(#d7e3da,#2b3a30);--g:#00843d;--g2:light-dark(#006a31,#3fbf73);--r:#d30731;--r2:light-dark(#b0062a,#ff5a73);--okbg:light-dark(#e3f6ea,#123322);--nobg:light-dark(#fde8ec,#3a1820)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--surface:#ffffff;--muted:#5C5675;--violet:#4E3D96;--navline:#D7D2E6;--okc:#2C7A4B;--bg:#ffffff;--ink:#14211a;--soft:#f1f6f2;--line:#d7e3da;--g:#00843d;--g2:#006a31;--r:#d30731;--r2:#b0062a;--okbg:#e3f6ea;--nobg:#fde8ec;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--surface:#1F1B2E;--muted:#A8A1C0;--violet:#B4A6F0;--navline:#38324F;--okc:#7DD19E;--bg:#0f1712;--ink:#eef4ef;--soft:#18241c;--line:#2b3a30;--g2:#3fbf73;--r2:#ff5a73;--okbg:#123322;--nobg:#3a1820;color-scheme:dark}}
 *{box-sizing:border-box;min-width:0}
+button,input{-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{color:inherit}
 html{padding-bottom:env(safe-area-inset-bottom,0px);scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
 .top{background:var(--g);color:#fff;position:relative;overflow:hidden}
