@@ -2,6 +2,11 @@
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* Tippen sicher auf alten iPads (wie in Chemie/Biologie): Klick ODER Finger loslassen, nie doppelt */
+let lastTap=0;
+function onTap(el,fn){if(!el)return;let t=null;const run=e=>{const n=Date.now();if(n-lastTap<450)return;lastTap=n;fn(e)};
+  el.addEventListener('click',e=>{clearTimeout(t);run(e)});
+  el.addEventListener('pointerup',e=>{if(e.pointerType==='mouse')return;clearTimeout(t);t=setTimeout(()=>run(e),280)})}
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const sayBtn=t=>`<button class="say" data-say="${esc(t)}" aria-label="Vorlesen">${SPK}</button>`;
 /* gute US-Stimme wählen; macOS listet auch Spaß-Stimmen (Albert, Bad News, Zarvox …), die klingen kaputt */
@@ -21,7 +26,7 @@ function pickVoice(){if(!VOICES.length)loadVoices();const sel=document.getElemen
 function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const vo=pickVoice();if(vo){u.voice=vo;u.lang=vo.lang}else u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
 try{speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){}
 if(document.getElementById('voice'))document.getElementById('voice').addEventListener('change',e=>{try{localStorage.setItem('englischStimme',e.target.value)}catch(_){}say("Hello! Let's learn English together.")});
-const gear=document.getElementById('gear');if(gear)gear.addEventListener('click',()=>{const p=document.getElementById('vset'),open=p.hidden;p.hidden=!open;gear.setAttribute('aria-expanded',open)});
+const gear=document.getElementById('gear');onTap(gear,()=>{const p=document.getElementById('vset'),open=p.hidden;p.hidden=!open;gear.setAttribute('aria-expanded',open)});
 loadVoices();
 
 /* ---------- Vokabeln: S. 228 ab „to join“, S. 229 nur fett gedruckte ---------- */
@@ -173,9 +178,9 @@ function draw(){
   <div class="bar"><i style="width:${R.i/R.items.length*100}%"></i></div>
   ${it._again?'<p class="sub"><b>Nochmal:</b> das war vorhin falsch.</p>':''}
   <div id="q"></div><div id="fb" class="fb"></div><div class="row" id="act"></div>`;
-  $('#quit').onclick=()=>route();
+  onTap($('#quit'),()=>route());
   K[it.k](it);
-  window.scrollTo({top:box.offsetTop-10});
+  window.scrollTo(0,box.offsetTop-10);
 }
 function record(it,ok){
   if(it.done)return;it.done=1;
@@ -187,7 +192,7 @@ function feedback(it,ok,html){
   const fb=$('#fb');fb.className='fb '+(ok?'ok':'no');
   fb.innerHTML=`<span class="big">${ok?'Richtig!':'Leider falsch.'}</span>${html||''}`;
   $('#act').innerHTML='<button class="main" id="next">Weiter →</button>';
-  const n=$('#next');n.onclick=()=>{R.i++;draw()};n.focus();
+  const n=$('#next');onTap(n,()=>{R.i++;draw()});n.focus();
 }
 const K={
  card(it){
@@ -197,47 +202,49 @@ const K={
   const flip=()=>{if(turned)return;turned=true;
    $('#fl').innerHTML=`${esc(it.back)}<small>${esc(it.ex)}</small>`;
    $('#act').innerHTML='<button class="main" id="y" type="button">Wusste ich</button><button class="sec" id="n" type="button">Noch nicht</button>';
-   $('#y').addEventListener('click',()=>{record(it,true);R.i++;draw()});
-   $('#n').addEventListener('click',()=>{record(it,false);R.i++;draw()});
+   onTap($('#y'),()=>{record(it,true);R.i++;draw()});
+   onTap($('#n'),()=>{record(it,false);R.i++;draw()});
   };
-  $('#fl').addEventListener('click',flip);$('#turn').addEventListener('click',flip);
+  onTap($('#fl'),flip);onTap($('#turn'),flip);
  },
  mc(it){
   const p=it.prompt?`<p class="prompt${it.sent?' sent':''}">${esc(it.prompt)}${it.sayP?' '+sayBtn(it.sayP):''}</p>`:'';
   $('#q').innerHTML=`<p class="sub">${esc(it.sub)}</p>${p}<div class="opts">${it.opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>`;
-  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  box.querySelectorAll('.opt').forEach(b=>onTap(b,()=>{if(b.disabled)return;
    const i=+b.dataset.i,ok=i===it.c;
    box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===it.c)x.classList.add('ok')});
    if(!ok)b.classList.add('no');
    feedback(it,ok,it.why?'<br>'+it.why:'');
    if(it.say)say(it.say);
-  });
+  }));
  },
  type(it){
   const p=it.sent?`<p class="prompt sent">${esc(it.sent).replace('___','<span class="blank"></span>')}</p>`:`<p class="prompt">${esc(it.prompt)}</p>`;
-  $('#q').innerHTML=`<p class="sub">${esc(it.sub)}</p>${p}<form id="f"><input type="text" id="in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Antwort"><div class="row"><button class="main" type="submit">Prüfen</button></div></form>`;
+  $('#q').innerHTML=`<p class="sub">${esc(it.sub)}</p>${p}<form id="f"><input type="text" id="in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Antwort"><div class="row"><button class="main" type="button" id="chk">Prüfen</button></div></form>`;
   const inp=$('#in');inp.focus();
-  $('#f').onsubmit=e=>{e.preventDefault();
+  const check=e=>{if(e&&e.preventDefault)e.preventDefault();if(!$('#chk'))return;
    if(!inp.value.trim()){inp.focus();return}
    const r=it.check(inp.value);inp.readOnly=true;inp.classList.add(r.ok?'ok':'no');
-   $('#f').querySelector('.row').remove();
+   $('#chk').closest('.row').remove();
    feedback(it,r.ok,(r.msg?'<br>'+r.msg:'')+'<br>'+it.solHtml+' '+sayBtn(it.say));
    if(r.ok)say(it.say);
   };
+  $('#f').onsubmit=check;onTap($('#chk'),check);
  },
  gaps(it){
   let h='';it.parts.forEach((p,i)=>{if(i%2){const g=(i-1)/2;h+=`<input type="text" class="gap" data-g="${g}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Lücke ${g+1}: ${esc(p)}"> <span class="verb">(${esc(p)})</span> `}else h+=esc(p)});
-  $('#q').innerHTML=`<span class="badge${it.typ===2?' t2':''}">Typ ${it.typ}: ${it.typ===1?'simple present + will':'simple past + would'}</span><p class="sub">Setz die Verben in der richtigen Form ein.</p><form id="f"><p class="prompt sent">${h}</p><div class="row"><button class="main" type="submit">Prüfen</button></div></form>`;
+  $('#q').innerHTML=`<span class="badge${it.typ===2?' t2':''}">Typ ${it.typ}: ${it.typ===1?'simple present + will':'simple past + would'}</span><p class="sub">Setz die Verben in der richtigen Form ein.</p><form id="f"><p class="prompt sent">${h}</p><div class="row"><button class="main" type="button" id="chk">Prüfen</button></div></form>`;
   const ins=[...box.querySelectorAll('input.gap')];ins[0].focus();
-  $('#f').onsubmit=e=>{e.preventDefault();
+  const check=e=>{if(e&&e.preventDefault)e.preventDefault();if(!$('#chk'))return;
    if(ins.some(x=>!x.value.trim())){ins.find(x=>!x.value.trim()).focus();return}
    let ok=true,hint='';
    ins.forEach(x=>{const g=+x.dataset.g,acc=it.gaps[g].map(norm),v=stripPron(x.value),good=acc.includes(v);
     x.readOnly=true;x.classList.add(good?'ok':'no');if(!good)ok=false;
     if(!good&&g===0&&it.gaps.length>1&&/\b(will|would|'ll|'d|won't|wouldn't)\b/.test(' '+v))hint='<br><b>Achtung:</b> Im if-Satz steht nie will oder would!'});
-   $('#f').querySelector('.row').remove();
+   $('#chk').closest('.row').remove();
    feedback(it,ok,hint+`<br><span class="ex">${esc(it.sol)}</span> ${sayBtn(it.sol)}<br>${esc(it.why)}`);
   };
+  $('#f').onsubmit=check;onTap($('#chk'),check);ins.forEach((x,i)=>x.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(i<ins.length-1&&!ins[i+1].value.trim())ins[i+1].focus();else check(e)}}));
  }
 };
 function end(){
@@ -248,21 +255,25 @@ function end(){
   ${R.wrong.length?`<h3>Das solltest du nochmal üben:</h3><ul class="mist">${R.wrong.map(w=>`<li>${esc(w.sol)}</li>`).join('')}</ul>`:''}
   <div class="row">${R.wrong.length?'<button class="main red" id="mis">Nur die Fehler üben</button>':''}<button class="main" id="again">Neue Runde</button><button class="sec" id="back">Zurück</button></div>`;
   const wr=R.wrong.map(w=>{const c={...w};delete c.done;delete c._again;return c});
-  if($('#mis'))$('#mis').onclick=()=>start(R.key,shuffle(wr));
-  $('#again').onclick=()=>start(R.key);
-  $('#back').onclick=()=>route();
+  onTap($('#mis'),()=>start(R.key,shuffle(wr)));
+  onTap($('#again'),()=>start(R.key));
+  onTap($('#back'),()=>route());
 }
 
 /* ---------- Seiten ---------- */
 const VIEWS=['start','vokabeln','grammatik','probetest','round'];
 function show(v){VIEWS.forEach(x=>{const el=$('#'+(x==='round'?'round':'v-'+x));if(el)el.classList.toggle('hide',x!==v)})}
 const PAGE=document.body.dataset.page;
-function route(){R=null;show(PAGE);window.scrollTo({top:0})}
+function route(){R=null;show(PAGE);window.scrollTo(0,0)}
 if($('#vlist'))$('#vlist').innerHTML=V.map(v=>`<tr><td class="en">${esc(v.en)} ${sayBtn(sayOf(v))}</td><td>${esc(v.de)}</td></tr>`).join('');
-document.addEventListener('click',e=>{
-  const s=e.target.closest('[data-say]');if(s){say(s.dataset.say);return}
-  const r=e.target.closest('[data-run]');if(r){start(r.dataset.run);return}
-});
+function deleg(e){const el=e.target&&e.target.closest?e.target:null;if(!el)return;
+  const s=el.closest('[data-say]'),r=el.closest('[data-run]');if(!s&&!r)return;
+  const n=Date.now();if(n-lastTap<450)return;lastTap=n;
+  if(s){say(s.dataset.say);return}
+  start(r.dataset.run)}
+let dt=null;
+document.addEventListener('click',e=>{clearTimeout(dt);deleg(e)});
+document.addEventListener('pointerup',e=>{if(e.pointerType==='mouse')return;clearTimeout(dt);dt=setTimeout(()=>deleg(e),280)});
 route();
 window.__T={V,G1,G2,TY,RS,RQ,checkVocab,checkGapWord,stripPron,norm,MAKE};
 }
