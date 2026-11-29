@@ -356,11 +356,12 @@ FOOT = """
 </body>
 </html>
 """
-VER = "18"
+VER = "19"
 
 def nav(cur):
     items = [("../index.html", "← Fächer", None), ("index.html", "🏠 Start", "start")]
     items += [(s["file"], s["nav"], s["id"]) for s in STEPS]
+    items.append(("sketchnote.html", "🗺️ Sketchnote", "sketch"))
     items.append(("blatt.html", "Extra-Blatt", "blatt"))
     return "\n".join(f'  <a href="{h}"{" aria-current=\"page\"" if i == cur else ""}>{t}</a>' for h, t, i in items)
 
@@ -385,6 +386,18 @@ def blatt(sec):
     m = re.search(rf'<!--{sec}-->(.*?)<!--/{sec}-->', h, re.S)
     return m.group(1).strip()
 
+def sketchnote(fach, key):
+    """Sketchnote-Seite: Bild und PDF aus _build/sketchnotes/ ins Fach kopieren."""
+    import shutil
+    src = os.path.join(ROOT, "_build", "sketchnotes")
+    shutil.copy(os.path.join(src, key + ".png"), os.path.join(OUT, "sketchnote.png"))
+    shutil.copy(os.path.join(src, key + ".pdf"), os.path.join(OUT, "sketchnote.pdf"))
+    b = '<h1>Sketchnote: alles auf einen Blick</h1>\n'
+    b += '<p class="hint">Hier siehst du das ganze Thema auf einer Seite. Schau zuerst in die Mitte, dann folge den Pfeilen. Tippe auf das Bild, um es groß zu sehen.</p>\n'
+    b += f'<p class="noprint"><a class="btn" href="sketchnote.pdf?v={VER}">PDF zum Ausdrucken</a></p>\n'
+    b += f'<a href="sketchnote.png?v={VER}"><img src="sketchnote.png?v={VER}" alt="Sketchnote {fach}: alle Themen auf einer Seite" style="display:block;width:100%;height:auto;border:1px solid #ccc;border-radius:12px"></a>\n'
+    write("sketchnote.html", page("sketch", "Sketchnote", b))
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     # Start
@@ -393,6 +406,7 @@ def main():
     for i, s in enumerate(STEPS):
         b += f'<a class="step" data-step="{s["id"]}" href="{s["file"]}"><span class="num">{i+1}</span><span class="stxt"><b>{s["title"]}</b><span class="meta"> · {s["dur"]}</span><br><span class="meta">{s["desc"]}</span></span></a>\n'
     b += '<a class="step extra" href="blatt.html"><span class="num">+</span><span class="stxt"><b>Extra: Übungsblatt</b><br><span class="meta">Noch mehr Aufgaben zum Ausdrucken, wenn du Lust hast.</span></span></a>\n'
+    b += '<a class="step extra" href="sketchnote.html"><span class="num">🗺️</span><span class="stxt"><b>Sketchnote: alles auf einen Blick</b><br><span class="meta">Alle Themen auf einer Seite, mit PDF zum Ausdrucken.</span></span></a>\n'
     b += '<div class="box" id="st-all" hidden><h3>🎉 Super, alles geschafft!</h3><p>Du bist gut vorbereitet. Am Abend vor der Arbeit: nochmal das große Quiz.</p></div>\n'
     b += '<p><button class="btn ghost small" id="st-reset">Alle Haken löschen</button></p>'
     write("index.html", page("start", "Start", b))
@@ -423,6 +437,7 @@ def main():
     b = '<p class="hint noprint">Extra-Aufgaben zum Ausdrucken. Mit „Lösungen zeigen“ kannst du vergleichen.</p>\n' + tools() + blatt("ub")
     write("blatt.html", page("blatt", "Übungsblatt", b))
     # JS-Daten
+    sketchnote("Chemie", "chemie")
     js = open(os.path.join(ROOT, "_build", "app.src.js"), encoding="utf-8").read()
     data = dict(cards=CARDS, quiz=QUIZ, steps=[s["id"] for s in STEPS], topics=[s["id"] for s in TOPICS])
     write("app.js", js.replace("__DATA__", json.dumps(data, ensure_ascii=False)))

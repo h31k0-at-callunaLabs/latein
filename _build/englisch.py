@@ -4,7 +4,7 @@
 import json, os, random
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "englisch")
-VER = "1"
+VER = "2"
 
 # ---------- Vokabeln: S. 228 ab „to join“, S. 229 nur fett gedruckte ----------
 V = [
@@ -289,6 +289,7 @@ FOOT = """
 def nav(cur):
     items = [("../index.html", "← Fächer", None), ("index.html", "🏠 Start", "start")]
     items += [(s["file"], s["nav"], s["id"]) for s in STEPS]
+    items.append(("sketchnote.html", "🗺️ Sketchnote", "sketch"))
     return "\n".join(f'  <a href="{h}"{" aria-current=\"page\"" if i == cur else ""}>{t}</a>' for h, t, i in items)
 
 def page(pid, title, body):
@@ -307,6 +308,18 @@ def part(n, name, hint):
 def write(name, text):
     open(os.path.join(OUT, name), "w", encoding="utf-8").write(text)
 
+def sketchnote(fach, key):
+    """Sketchnote-Seite: Bild und PDF aus _build/sketchnotes/ ins Fach kopieren."""
+    import shutil
+    src = os.path.join(ROOT, "_build", "sketchnotes")
+    shutil.copy(os.path.join(src, key + ".png"), os.path.join(OUT, "sketchnote.png"))
+    shutil.copy(os.path.join(src, key + ".pdf"), os.path.join(OUT, "sketchnote.pdf"))
+    b = '<h1>Sketchnote: alles auf einen Blick</h1>\n'
+    b += '<p class="hint">Hier siehst du das ganze Thema auf einer Seite. Schau zuerst in die Mitte, dann folge den Pfeilen. Tippe auf das Bild, um es groß zu sehen.</p>\n'
+    b += f'<p class="noprint"><a class="btn" href="sketchnote.pdf?v={VER}">PDF zum Ausdrucken</a></p>\n'
+    b += f'<a href="sketchnote.png?v={VER}"><img src="sketchnote.png?v={VER}" alt="Sketchnote {fach}: alle Themen auf einer Seite" style="display:block;width:100%;height:auto;border:1px solid #ccc;border-radius:12px"></a>\n'
+    write("sketchnote.html", page("sketch", "Sketchnote", b))
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     for f in os.listdir(OUT):  # alte Englisch-Dateien entfernen
@@ -315,6 +328,7 @@ def main():
     b += '<div class="box merke"><h3>So lernst du</h3><p>Mach die Themen <b>der Reihe nach</b>. Jedes Thema ist eine eigene Seite: erst lesen, dann Karten, dann Quiz. Unten tippst du auf <b>„Fertig ✓“</b>.</p><p class="meta" id="st-left"></p></div>\n'
     for i, s in enumerate(STEPS):
         b += f'<a class="step" data-step="{s["id"]}" href="{s["file"]}"><span class="num">{i+1}</span><span class="stxt"><b>{s["title"]}</b><span class="meta"> · {s["dur"]}</span><br><span class="meta">{s["desc"]}</span></span></a>\n'
+    b += '<a class="step extra" href="sketchnote.html"><span class="num">🗺️</span><span class="stxt"><b>Sketchnote: alles auf einen Blick</b><br><span class="meta">Alle Themen auf einer Seite, mit PDF zum Ausdrucken.</span></span></a>\n'
     b += '<div class="box" id="st-all" hidden><h3>🎉 Super, alles geschafft!</h3><p>Du bist gut vorbereitet. Am Abend vor dem Test: nochmal das große Quiz.</p></div>\n'
     b += '<p><button class="btn ghost small" id="st-reset">Alle Haken löschen</button></p>'
     write("index.html", page("start", "Start", b))
@@ -331,6 +345,7 @@ def main():
     tools = '<div class="row noprint"><button class="btn ghost" data-sol>Lösungen zeigen</button><button class="btn" data-print="0">Drucken</button><button class="btn ghost" data-print="1">Mit Lösungen drucken</button></div>\n'
     b = '<p class="hint noprint">So geht\'s: Schreib die Antworten auf einen Zettel oder drucke den Test aus. Nimm dir 30 Minuten. Erst danach tippst du auf „Lösungen zeigen“ und vergleichst.</p>\n' + tools + probe() + "\n" + nextbtn(len(STEPS) - 1)
     write("probe.html", page("probe", "Probe-Test", b))
+    sketchnote("Englisch", "englisch")
     js = open(os.path.join(ROOT, "_build", "app.src.js"), encoding="utf-8").read()
     js = js.replace('"chem-', '"engl-')  # eigene Speicher-Schlüssel, damit Chemie-Haken unberührt bleiben
     data = dict(cards=CARDS, quiz=QUIZ, steps=[s["id"] for s in STEPS], topics=[s["id"] for s in TOPICS])
