@@ -3,48 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <title>Probe-Test – Englisch</title>
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Nunito:wght@400;700;800;900&display=swap">
-<link rel="stylesheet" href="app.css?v=4">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=1">
 </head>
-<body data-page="probetest">
+<body data-page="probe">
 <nav class="noprint" aria-label="Themen"><div class="wrap">
   <a href="../index.html">← Fächer</a>
   <a href="index.html">🏠 Start</a>
-  <a href="vokabeln.html">1 Vokabeln</a>
-  <a href="if-saetze.html">2 if-Sätze</a>
-  <a href="probe.html" aria-current="page">Probe-Test</a>
+  <a href="vokabeln-1.html">1 Wörter A</a>
+  <a href="vokabeln-2.html">2 Wörter B</a>
+  <a href="vokabeln-3.html">3 Wörter C</a>
+  <a href="formen.html">4 Wortformen</a>
+  <a href="if-typ1.html">5 if Typ 1</a>
+  <a href="if-typ2.html">6 if Typ 2</a>
+  <a href="gemischt.html">7 Großes Quiz</a>
+  <a href="probe.html" aria-current="page">8 Probe-Test</a>
 </div></nav>
-<header class="top">
-  <div class="in">
-    <h1>Englisch</h1>
-    <p>Theme 2: Welcome to Wales!</p>
-    <button class="gear" id="gear" aria-label="Einstellungen" aria-expanded="false" aria-controls="vset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
-    <div class="vrow" id="vset" hidden><label for="voice">Stimme</label><select id="voice"><option value="">Standard</option></select><button class="say vtest" data-say="Hello! Let's learn English together." aria-label="Stimme testen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button></div>
-  </div>
-  <svg viewBox="0 0 900 130" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 80 Q120 20 260 70 T520 60 T900 50 V130 H0Z" fill="#2fa35d"/>
-    <g fill="#e9efe9">
-      <rect x="640" y="20" width="70" height="60"/><rect x="625" y="0" width="22" height="80"/><rect x="703" y="0" width="22" height="80"/>
-      <rect x="625" y="-6" width="6" height="8"/><rect x="633" y="-6" width="6" height="8"/><rect x="641" y="-6" width="6" height="8"/>
-      <rect x="703" y="-6" width="6" height="8"/><rect x="711" y="-6" width="6" height="8"/><rect x="719" y="-6" width="6" height="8"/>
-    </g>
-    <path d="M665 80 v-22 a10 10 0 0 1 20 0 v22z" fill="#00843d"/>
-    <path d="M0 100 Q200 60 420 95 T900 85 V130 H0Z" style="fill:var(--bg)"/>
-  </svg>
-</header>
-
-<main class="wrap">
-  <section id="v-probetest">
-    <h2>Probetest</h2>
-    <p>20 Aufgaben: 8 Vokabeln schreiben, 4 Lückensätze, 6 if-Sätze mit Verben und 2 Fehler finden. Falsche Aufgaben kommen nicht nochmal – am Ende siehst du, was du noch üben solltest.</p>
-    <button class="main red" data-run="test">Probetest starten</button>
-  </section>
-
-  <section id="round" class="hide" aria-live="polite"></section>
-</main>
-<script src="app.js?v=4"></script>
+<main><div class="wrap">
+<p class="hint noprint">So geht's: Schreib die Antworten auf einen Zettel oder drucke den Test aus. Nimm dir 30 Minuten. Erst danach tippst du auf „Lösungen zeigen“ und vergleichst.</p>
+<div class="row noprint"><button class="btn ghost" data-sol>Lösungen zeigen</button><button class="btn" data-print="0">Drucken</button><button class="btn ghost" data-print="1">Mit Lösungen drucken</button></div>
+<div class="box">
+<h2>Probe-Test Englisch: Theme 2</h2>
+<p class="meta">Zeit: 30 Minuten</p>
+<div class="task"><h3>1. Schreib das englische Wort.</h3><p>a) Internat · b) Dorf · c) nebenan · d) großzügig · e) peinlich · f) Nachbarschaft · g) Gedanke · h) Ausruf · i) typisch (für) · j) (ein)schlafen · k) außer sich vor Freude · l) wechseln</p><div class="lines"></div><div class="lines"></div><div class="lines"></div><div class="lines"></div><div class="sol">a) boarding school · b) village · c) next door · d) generous · e) awkward · f) neighbourhood · g) thought · h) exclamation · i) typical (of) · j) to go to sleep · k) thrilled · l) to switch</div></div>
+<div class="task"><h3>2. Setz das passende Wort ein.</h3><p>a) I'm so ___ that Zoe is going to visit me!<br>b) My dad ___ me to play the piano. (teach)<br>c) He was very nervous during his ___.<br>d) I can't find it. It's not in my bag ___.<br>e) I don't want to talk about it. It's ___.<br>f) I ___ to go swimming! I'm really excited!</p><div class="lines"></div><div class="lines"></div><div class="lines"></div><div class="sol">a) thrilled · b) taught · c) interview · d) either · e) personal · f) can't wait</div></div>
+<div class="task"><h3>3. if-Sätze Typ 1: Setz die Verben in der richtigen Form ein.</h3><p>a) If it (rain) this afternoon, we (stay) at home.<br>b) If Meg (join) the choir, she (make) lots of friends.<br>c) If he (not do) his homework, the teacher (not be) happy.<br>d) If you (not like) sports, you can join the band.</p><div class="lines"></div><div class="lines"></div><div class="lines"></div><div class="sol">a) rains – will stay · b) joins – will make · c) doesn't do – won't be · d) don't like</div></div>
+<div class="task"><h3>4. if-Sätze Typ 2: Setz die Verben in der richtigen Form ein.</h3><p>a) If Gillian (have) friends, she (feel) happier.<br>b) If I (know) the answer, I (tell) you.<br>c) If I (win) a lot of money, I (buy) a horse.<br>d) If she (not be) so shy, she (make) friends more easily.</p><div class="lines"></div><div class="lines"></div><div class="lines"></div><div class="sol">a) had – would feel · b) knew – would tell · c) won – would buy · d) wasn't (oder weren't) – would make</div></div>
+<div class="task"><h3>5. Typ 1 oder Typ 2? Begründe kurz.</h3><p>a) If I had a dog, I would walk it every day.<br>b) If we don't hurry, we'll miss the bus.</p><div class="lines"></div><div class="lines"></div><div class="sol">a) Typ 2: had (simple past) + would walk – das ist ausgedacht.<br>b) Typ 1: don't hurry (simple present) + 'll (will) miss – das kann gut passieren.</div></div>
+<div class="task"><h3>6. Finde den Fehler und schreib den Satz richtig.</h3><p>a) If it will rain, we stay at home.<br>b) If you don't likes sports, you can join the choir.<br>c) If I would have more time, I would read more.<br>d) We will stay at home, if it rains.</p><div class="lines"></div><div class="lines"></div><div class="lines"></div><div class="lines"></div><div class="sol">a) If it rains, we will stay at home.<br>b) If you don't like sports, you can join the choir.<br>c) If I had more time, I would read more.<br>d) We will stay at home if it rains. (kein Komma)</div></div>
+<div class="task"><h3>7. Schreib zwei eigene Sätze: einen if-Satz Typ 1 und einen Typ 2.</h3><div class="lines"></div><div class="lines"></div><div class="sol">Zum Beispiel: Typ 1: If it is sunny tomorrow, we will go to the beach.<br>Typ 2: If I lived in Wales, I would go to boarding school.</div></div>
+</div>
+<a class="btn big noprint" data-finish="probe" href="index.html">Fertig ✓ – zurück zum Start</a>
+</div></main>
+<script src="app.js?v=1"></script>
 </body>
 </html>

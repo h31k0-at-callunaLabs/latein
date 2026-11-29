@@ -3,52 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <title>Start – Englisch</title>
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Nunito:wght@400;700;800;900&display=swap">
-<link rel="stylesheet" href="app.css?v=4">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=1">
 </head>
 <body data-page="start">
 <nav class="noprint" aria-label="Themen"><div class="wrap">
   <a href="../index.html">← Fächer</a>
   <a href="index.html" aria-current="page">🏠 Start</a>
-  <a href="vokabeln.html">1 Vokabeln</a>
-  <a href="if-saetze.html">2 if-Sätze</a>
-  <a href="probe.html">Probe-Test</a>
+  <a href="vokabeln-1.html">1 Wörter A</a>
+  <a href="vokabeln-2.html">2 Wörter B</a>
+  <a href="vokabeln-3.html">3 Wörter C</a>
+  <a href="formen.html">4 Wortformen</a>
+  <a href="if-typ1.html">5 if Typ 1</a>
+  <a href="if-typ2.html">6 if Typ 2</a>
+  <a href="gemischt.html">7 Großes Quiz</a>
+  <a href="probe.html">8 Probe-Test</a>
 </div></nav>
-<header class="top">
-  <div class="in">
-    <h1>Englisch</h1>
-    <p>Theme 2: Welcome to Wales!</p>
-    <button class="gear" id="gear" aria-label="Einstellungen" aria-expanded="false" aria-controls="vset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
-    <div class="vrow" id="vset" hidden><label for="voice">Stimme</label><select id="voice"><option value="">Standard</option></select><button class="say vtest" data-say="Hello! Let's learn English together." aria-label="Stimme testen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button></div>
-  </div>
-  <svg viewBox="0 0 900 130" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 80 Q120 20 260 70 T520 60 T900 50 V130 H0Z" fill="#2fa35d"/>
-    <g fill="#e9efe9">
-      <rect x="640" y="20" width="70" height="60"/><rect x="625" y="0" width="22" height="80"/><rect x="703" y="0" width="22" height="80"/>
-      <rect x="625" y="-6" width="6" height="8"/><rect x="633" y="-6" width="6" height="8"/><rect x="641" y="-6" width="6" height="8"/>
-      <rect x="703" y="-6" width="6" height="8"/><rect x="711" y="-6" width="6" height="8"/><rect x="719" y="-6" width="6" height="8"/>
-    </g>
-    <path d="M665 80 v-22 a10 10 0 0 1 20 0 v22z" fill="#00843d"/>
-    <path d="M0 100 Q200 60 420 95 T900 85 V130 H0Z" style="fill:var(--bg)"/>
-  </svg>
-</header>
-
-<main class="wrap">
-  <section id="v-start">
-    <h2>Test am Montag, 30.11.</h2>
-    <p>Mach die Themen <b>der Reihe nach</b>: erst Vokabeln, dann if-Sätze, am Schluss den Probe-Test.</p>
-    <div class="cards">
-      <a class="card" href="vokabeln.html"><b>Vokabeln</b><span>1 · 33 Wörter: „to join“ (S. 228) und alle fetten Wörter auf S. 229</span></a>
-      <a class="card" href="if-saetze.html"><b>if-Sätze</b><span>2 · Conditional clauses Typ 1 und Typ 2: Regeln und Übungen</span></a>
-      <a class="card red" href="probe.html"><b>Probetest</b><span>3 · 20 gemischte Aufgaben wie in der Arbeit</span></a>
-    </div>
-  </section>
-
-  <section id="round" class="hide" aria-live="polite"></section>
-</main>
-<script src="app.js?v=4"></script>
+<main><div class="wrap">
+<h1>Englisch</h1>
+<p class="sub">Test am Montag, 30.11. · Theme 2: Welcome to Wales!</p>
+<div class="box merke"><h3>So lernst du</h3><p>Mach die Themen <b>der Reihe nach</b>. Jedes Thema ist eine eigene Seite: erst lesen, dann Karten, dann Quiz. Unten tippst du auf <b>„Fertig ✓“</b>.</p><p class="meta" id="st-left"></p></div>
+<a class="step" data-step="t1" href="vokabeln-1.html"><span class="num">1</span><span class="stxt"><b>Vokabeln Teil 1: join bis switch</b><span class="meta"> · 15 Minuten</span><br><span class="meta">11 Wörter von S. 228 und S. 229.</span></span></a>
+<a class="step" data-step="t2" href="vokabeln-2.html"><span class="num">2</span><span class="stxt"><b>Vokabeln Teil 2: be into bis give a hug</b><span class="meta"> · 15 Minuten</span><br><span class="meta">11 Wörter von S. 229.</span></span></a>
+<a class="step" data-step="t3" href="vokabeln-3.html"><span class="num">3</span><span class="stxt"><b>Vokabeln Teil 3: awkward bis structure</b><span class="meta"> · 15 Minuten</span><br><span class="meta">11 Wörter von S. 229.</span></span></a>
+<a class="step" data-step="t4" href="formen.html"><span class="num">4</span><span class="stxt"><b>Wortformen: taught, gave, either …</b><span class="meta"> · 10 Minuten</span><br><span class="meta">Unregelmäßige Verben, Mehrzahl, not … either.</span></span></a>
+<a class="step" data-step="t5" href="if-typ1.html"><span class="num">5</span><span class="stxt"><b>if-Sätze Typ 1</b><span class="meta"> · 15 Minuten</span><br><span class="meta">If + simple present → will + Grundform.</span></span></a>
+<a class="step" data-step="t6" href="if-typ2.html"><span class="num">6</span><span class="stxt"><b>if-Sätze Typ 2</b><span class="meta"> · 15 Minuten</span><br><span class="meta">If + simple past → would + Grundform.</span></span></a>
+<a class="step" data-step="gem" href="gemischt.html"><span class="num">7</span><span class="stxt"><b>Großes Quiz: alles gemischt</b><span class="meta"> · 15 Minuten</span><br><span class="meta">Alle Fragen aus allen Themen durcheinander.</span></span></a>
+<a class="step" data-step="probe" href="probe.html"><span class="num">8</span><span class="stxt"><b>Probe-Test</b><span class="meta"> · 30 Minuten</span><br><span class="meta">Wie der echte Test. Auf Papier, dann mit den Lösungen vergleichen.</span></span></a>
+<div class="box" id="st-all" hidden><h3>🎉 Super, alles geschafft!</h3><p>Du bist gut vorbereitet. Am Abend vor dem Test: nochmal das große Quiz.</p></div>
+<p><button class="btn ghost small" id="st-reset">Alle Haken löschen</button></p>
+</div></main>
+<script src="app.js?v=1"></script>
 </body>
 </html>
