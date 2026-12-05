@@ -156,3 +156,18 @@ button.lab i{margin-left:auto;font-style:normal;opacity:.55;font-size:.8rem;whit
   body[data-sol="1"] .lines{display:none}
   .task{break-inside:avoid}
 }
+
+/* Englisch: Tagebuch */
+.ex{margin:.25rem 0}.lbl{display:inline-block;font-size:.75rem;font-weight:700;color:var(--muted);background:var(--violetbg);border-radius:4px;padding:0 .35rem;font-style:normal}
+.diaryex{border-left:4px solid var(--violet);padding-left:.8rem}
+ol.plan li{margin:.5rem 0}
+ul.tick{list-style:none;padding-left:0}ul.tick li::before{content:"☐ ";font-weight:700;color:var(--violet)}
+.ltext{font-size:1rem}.ltext p{margin:0;padding-left:2.2rem;position:relative}
+.ln{position:absolute;left:0;width:1.7rem;text-align:right;color:var(--muted);font-size:.8rem;top:.2rem}
+textarea#diary{width:100%;font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;padding:.8rem;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);-webkit-appearance:none}
+textarea#diary:focus{outline:3px solid var(--violet);outline-offset:1px}
+ul.chk{list-style:none;padding-left:0}ul.chk li{margin:.35rem 0}ul.chk li.n{color:var(--bad)}
+.chkl{display:flex;gap:.6rem;align-items:flex-start;margin:.55rem 0;cursor:pointer}.chkl input{width:1.4rem;height:1.4rem;flex:none;margin-top:.15rem}
+details.loes summary{cursor:pointer;font-weight:700;color:var(--violet);padding:.4rem 0}
+.oldlist{margin-top:2rem}
+@media print{.merk .box{break-inside:avoid;margin-bottom:.4rem;padding:.5rem .7rem}.merk{font-size:.85rem}.merk h3{margin:0 0 .2rem}.merk p{margin:.2rem 0}}
