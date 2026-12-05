@@ -123,7 +123,7 @@ TOPICS = [
  dict(id="a6", file="locker.html", nav="6 Locker", title="Locker schreiben: informal language", dur="10 Minuten", desc="Kurzformen, Ausrufe, unvollständige Sätze, Fragen."),
  dict(id="a7", file="if-saetze.html", nav="7 if-Sätze", title="if-Sätze Typ 1 und Typ 2", dur="15 Minuten", desc="Wiederholung, mit Tagebuch-Beispielen."),
  dict(id="a8", file="fehler.html", nav="8 Fehler", title="Fehler-Detektiv", dur="10 Minuten", desc="Diese Fehler kosten Punkte. Hier lernst du sie ab."),
- dict(id="a9", file="hoeren.html", nav="9 Hören", title="Hören: Lucy's diary", dur="10 Minuten", desc="Das iPad liest dir einen Text vor."),
+ dict(id="a9", file="hoeren.html", nav="9 Hören", title="Hören: Lucy's diary", dur="10 Minuten", desc="Ein Hörtext, normal und langsamer."),
  dict(id="a10", file="lesen.html", nav="10 Lesen", title="Lesen: Ben's diary", dur="15 Minuten", desc="Ein neuer Text, so wie in der Arbeit."),
  dict(id="a11", file="schreiben.html", nav="11 Schreiben", title="Schreibwerkstatt: Caroline's diary entry", dur="30 Minuten", desc="Selbst schreiben, der Prüfer hilft dir."),
 ]
@@ -548,18 +548,18 @@ HOER = ["Sunday, 29th November", "Dear diary,",
  "Two months ago, my best friend Emma moved to Scotland with her family. I was so sad and lonely. I cried a lot.",
  "But on Friday, Mum and I took the train to Edinburgh to visit her! Emma waited at the station and hugged me tightly.",
  "On Saturday, we walked up to the castle. It was windy and cold, but the view was amazing. After that, we had hot chocolate in a little café.",
- "Emma says her new school is OK, and she has got a new friend called Fiona. I felt a bit jealous at first. Silly, I know!",
+ "Emma says her new school is OK, and she has got a new friend called Lily. I felt a bit jealous at first. Silly, I know!",
  "If Emma lived next door, we would see each other every day. But she doesn't. Argh!",
  "Anyway, Emma is going to visit me in the summer holidays. If she comes in July, we'll go to the beach together. Can't wait!"]
 LESEN["a9"] = f"""<div class="box merke"><h3>So geht's</h3><ol>
 <li>Lies zuerst, <b>worauf</b> du achten sollst (unten).</li>
-<li>Tippe auf <b>▶️ Anhören</b>. Das iPad liest dir Lucys Tagebucheintrag vor. Lauter stellen!</li>
+<li>Tippe unten auf <b>▶</b>. Du hörst Lucys Tagebucheintrag (ca. 1 Minute). Lauter stellen oder Kopfhörer nehmen!</li>
 <li>Hör ihn <b>zweimal</b> an. In der Arbeit hörst du den Text meistens auch zweimal.</li>
 <li>Mach dann das Quiz. Den Text liest du erst ganz am Ende.</li></ol></div>
 <div class="box"><h3>Darauf achtest du</h3><p>Wo ist Lucy? · Wer ist Emma, und wohin ist sie gezogen? · Was haben die beiden gemacht? · Wie war das Wetter? · Wie fühlt sich Lucy? · Was ist für den Sommer geplant?</p></div>
-<div class="box"><div class="row"><button class="btn" id="hear-play">▶️ Anhören</button><button class="btn ghost" id="hear-stop">⏹ Stopp</button><button class="btn ghost" id="hear-slow" aria-pressed="false">🐢 Langsam: aus</button></div>
-<p class="meta" id="hear-info" aria-live="polite">Noch nicht angehört.</p>
-<details class="loes"><summary>Text anzeigen (erst nach dem Quiz!)</summary><div id="hear-src" data-say="{" ".join(HOER).replace('"', "&quot;")}">{ltext(HOER)}</div></details></div>
+<div class="box"><h3>🎧 Normal</h3><audio controls preload="none" src="lucy.mp3?v={VER}" style="width:100%"></audio>
+<h3 style="margin-top:1rem">🐢 Langsamer (zum Üben)</h3><audio controls preload="none" src="lucy-langsam.mp3?v={VER}" style="width:100%"></audio>
+<details class="loes"><summary>Text anzeigen (erst nach dem Quiz!)</summary>{ltext(HOER)}</details></div>
 """
 CARDS["a9"] = [
  ["Was hilft beim Hören?", "Vorher die <b>Fragen lesen</b> und auf diese Stellen achten."],
@@ -575,8 +575,8 @@ QUIZ["a9"] = [
  ["What did Emma do at the station?", ["She hugged Lucy tightly.", "She cried.", "She bought a ticket.", "She was late."], "<i>Emma … hugged me tightly.</i>"],
  ["What did the girls do on Saturday?", ["They walked up to the castle and had hot chocolate.", "They went to the cinema.", "They went swimming.", "They played football."], "Castle, dann hot chocolate in a café."],
  ["What was the weather like?", ["windy and cold", "sunny and hot", "rainy and warm", "snowy"], "<i>It was windy and cold.</i>"],
- ["Who is Fiona?", ["Emma's new friend", "Emma's sister", "Lucy's mum", "Emma's teacher"], "<i>… a new friend called Fiona.</i>"],
- ["How did Lucy feel about Fiona at first?", ["a bit jealous", "very angry", "scared", "bored"], "<i>I felt a bit jealous at first.</i>"],
+ ["Who is Lily?", ["Emma's new friend", "Emma's sister", "Lucy's mum", "Emma's teacher"], "<i>… a new friend called Lily.</i>"],
+ ["How did Lucy feel about Lily at first?", ["a bit jealous", "very angry", "scared", "bored"], "<i>I felt a bit jealous at first.</i>"],
  ["When is Emma going to visit Lucy?", ["in the summer holidays", "at Christmas", "next weekend", "never"], "<i>… in the summer holidays.</i>"],
  ["What will they do if Emma comes in July?", ["go to the beach", "go to the castle", "go to the cinema", "have hot chocolate"], "<i>If she comes in July, we'll go to the beach.</i>"],
  ["„If Emma lived next door, we would see each other every day.“ Welcher Typ?", ["Typ 2", "Typ 1"], WHY2],
@@ -897,7 +897,7 @@ def main():
             b += part(2, "Karten", "Überleg dir die Antwort. Dann tippe auf die Karte.") + '<div id="cards"></div>\n'
             b += part(3, "Quiz", "Tippe auf die richtige Antwort.") + '<div id="quiz"></div>\n'
         b += nextbtn(i)
-        write(s["file"], page(t, s["title"], b, extra=t in ("a9", "a11")))
+        write(s["file"], page(t, s["title"], b, extra=t == "a11"))
     # Großes Quiz
     b = '<h1>Großes Quiz</h1>\n<p class="hint">Jedes Mal kommen 30 zufällige Fragen aus allen Themen. Ziel: höchstens 5 Fehler. Danach einfach nochmal – es kommen andere Fragen.</p>\n<div id="quiz"></div>\n' + nextbtn(len(TOPICS))
     write("gemischt.html", page("gem", "Großes Quiz", b))
@@ -925,6 +925,9 @@ def main():
     js = js.replace(old, 'const list=page==="gem"?shuffle(D.topics.flatMap(t=>D.quiz[t])).slice(0,30):D.quiz[page]')
     data = dict(cards=CARDS, quiz=QUIZ, steps=[s["id"] for s in STEPS], topics=[s["id"] for s in TOPICS])
     write("app.js", js.replace("__DATA__", json.dumps(data, ensure_ascii=False)))
+    import shutil
+    for a in ("lucy.mp3", "lucy-langsam.mp3"):
+        shutil.copy(os.path.join(ROOT, "_build", "audio", a), os.path.join(OUT, a))
     write("extra.js", open(os.path.join(ROOT, "_build", "englisch.extra.js"), encoding="utf-8").read())
     write("app.css", open(os.path.join(ROOT, "_build", "app.css"), encoding="utf-8").read() + EXTRA_CSS)
     print("gebaut:", sorted(os.listdir(OUT)))

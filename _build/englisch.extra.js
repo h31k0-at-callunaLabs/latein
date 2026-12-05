@@ -1,29 +1,7 @@
-/* Englisch-Extras: Vorlesen (Hören) und Tagebuch-Prüfer. Bewusst ohne neue JS-Syntax (altes iOS). */
+/* Englisch-Extras: Tagebuch-Prüfer. Bewusst ohne neue JS-Syntax (altes iOS). */
 (function(){
 function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 function $(id){return document.getElementById(id)}
-
-/* ===== Hören: Text vorlesen lassen ===== */
-var hs=$("hear-src");
-if(hs){
-  var say=hs.getAttribute("data-say"),info=$("hear-info"),slow=false,plays=0;
-  var can=("speechSynthesis" in window)&&(typeof SpeechSynthesisUtterance!=="undefined");
-  if(!can){info.innerHTML="Dein Gerät kann leider nicht vorlesen. Öffne unten „Text anzeigen“ und lies den Text stattdessen.";$("hear-play").disabled=true;$("hear-slow").disabled=true}
-  var parts=say.match(/[^.!?]+[.!?]+/g)||[say];
-  function voice(){var vs=speechSynthesis.getVoices()||[],i;for(i=0;i<vs.length;i++)if(vs[i].lang==="en-GB"||vs[i].lang==="en_GB")return vs[i];for(i=0;i<vs.length;i++)if(/^en/.test(vs[i].lang))return vs[i];return null}
-  function play(){
-    speechSynthesis.cancel();var v=voice();
-    parts.forEach(function(p,i){var u=new SpeechSynthesisUtterance(p.trim());u.lang="en-GB";u.rate=slow?0.72:0.9;if(v)u.voice=v;
-      if(i===parts.length-1)u.onend=function(){info.textContent="Fertig. Du hast den Text "+plays+"× gehört."};speechSynthesis.speak(u)});
-    plays++;info.textContent="Hör gut zu … (Durchgang "+plays+")";
-  }
-  if(can){
-    $("hear-play").onclick=play;
-    $("hear-stop").onclick=function(){speechSynthesis.cancel();info.textContent="Gestoppt."};
-    $("hear-slow").onclick=function(){slow=!slow;this.textContent=slow?"🐢 Langsam: an":"🐢 Langsam: aus";this.setAttribute("aria-pressed",slow)};
-    if(speechSynthesis.getVoices)speechSynthesis.getVoices();
-  }
-}
 
 /* ===== Tagebuch-Prüfer ===== */
 var ta=$("diary");
