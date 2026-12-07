@@ -11,6 +11,8 @@ function pick(a){return a[rnd(a.length)]}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
 function first(de){return de.split(",")[0]}
+var REF=["mich","dich","sich","uns","euch","sich"];
+function fde(de,p){var d=first(de);if(d.indexOf("sich ")===0)d=REF[p]+" "+d.slice(5);return L.W[p]+" "+d}
 function rule(inf){var v=L.V[inf];
   if(v.t==="x")return "<b>"+inf+"</b> ist unregelmäßig"+(v.ghost?" (bildet das Futur wie das Gespenst)":"")+": "+v.fu.join(", ");
   return L.K[v.t]+" → "+(v.ghost?"👻 Gespenst: ":"🐪 Kamel: ")+"Präsensstamm <b>"+v.st+"</b> + "+(v.ghost?"b / bi / bu":"a / ē / e")+" + Endung"}
@@ -49,7 +51,7 @@ function typer(body,html,answer,ph,cb,show){
   body.innerHTML="<div class=\"tr-q\">"+html+"</div><div class=\"tr-in\"><input type=\"text\" autocomplete=\"off\" autocapitalize=\"off\" autocorrect=\"off\" spellcheck=\"false\" enterkeyhint=\"done\" placeholder=\""+ph+"\" aria-label=\""+ph+"\"><button class=\"btn\">Prüfen</button></div><p class=\"meta\">Längenstriche wie ā musst du nicht tippen.</p>";
   var inp=body.querySelector("input"),btn=body.querySelector("button");
   function check(){if(btn.disabled)return;var v=norm(inp.value);if(!v){inp.focus();return}
-    var ok=v===norm(answer);inp.className=ok?"right":"wrong";inp.disabled=true;btn.disabled=true;cb(ok,show(ok))}
+    var ans=[].concat(answer),ok=false;for(var a=0;a<ans.length;a++)if(v===norm(ans[a]))ok=true;inp.className=ok?"right":"wrong";inp.disabled=true;btn.disabled=true;cb(ok,show(ok))}
   btn.onclick=check;
   inp.addEventListener("keydown",function(e){if(e.key==="Enter"||e.keyCode===13){e.preventDefault();check()}});
 }
@@ -72,9 +74,9 @@ function mkBuild(set){return function(n){
   return out}}
 function drawBuild(it,body,cb){
   var v=L.V[it.inf];
-  var html="Bilde das <b>Futur</b>: <b>"+L.P[it.p]+"</b><span class=\"tr-big\">"+it.inf+"</span><span class=\"meta\">"+esc(v.lern)+" · "+v.de+"</span><br><span class=\"meta\">→ "+L.W[it.p]+" "+first(v.de)+"</span>";
+  var html="Bilde das <b>Futur</b>: <b>"+L.P[it.p]+"</b><span class=\"tr-big\">"+it.inf+"</span><span class=\"meta\">"+esc(v.lern)+" · "+v.de+"</span><br><span class=\"meta\">→ "+fde(v.de,it.p)+"</span>";
   typer(body,html,v.fu[it.p],"Futurform eintippen",cb,function(ok){
-    return "<span class=\"lat\" style=\"font-size:1.25rem\">"+v.fum[it.p]+"</span> = "+L.W[it.p]+" "+first(v.de)+"<br>"+rule(it.inf)})}
+    return "<span class=\"lat\" style=\"font-size:1.25rem\">"+v.fum[it.p]+"</span> = "+fde(v.de,it.p)+"<br>"+rule(it.inf)})}
 
 /* 2. Gespenst oder Kamel */
 function mkSort(n){return shuffle(L.sets.sort).slice(0,n).map(function(inf){return {inf:inf}})}
@@ -100,7 +102,7 @@ function drawWhich(it,body,cb){
     return "<span class=\"lat\">"+form+"</span> = "+L.P[it.p]+" "+TN[it.t]+".<br>Präsens: <span class=\"lat\">"+v.pr[it.p]+"</span> · Imperfekt: <span class=\"lat\">"+v.im[it.p]+"</span> · Futur: <span class=\"lat\">"+v.fum[it.p]+"</span>"})}
 
 /* 4. Vokabeln tippen */
-function mkVok(n){return shuffle(L.vok).slice(0,n).map(function(v){return {v:v}})}
+function mkVok(set){return function(n){return shuffle(L.vok[set]).slice(0,n).map(function(v){return {v:v}})}}
 function drawVok(it,body,cb){
   typer(body,"Wie heißt das auf Latein?<span class=\"tr-big\" style=\"font-family:inherit;font-size:1.5rem\">"+esc(it.v[1])+"</span>",it.v[0],"lateinisches Wort",cb,function(){
     return "Lernform: <span class=\"lat\">"+esc(it.v[2])+"</span>"})}
@@ -110,6 +112,6 @@ for(var i=0;i<all.length;i++){var el=all[i],k=el.getAttribute("data-trainer");
   if(k==="build")new Round(el,mkBuild(el.getAttribute("data-set")||"all"),drawBuild,10);
   else if(k==="sort")new Round(el,mkSort,drawSort,12);
   else if(k==="which")new Round(el,mkWhich,drawWhich,12);
-  else if(k==="vok")new Round(el,mkVok,drawVok,12);
+  else if(k==="vok")new Round(el,mkVok(el.getAttribute("data-set")||"check"),drawVok,12);
 }
 })();

@@ -10,6 +10,7 @@ KONJ = {"a": "a-Konjugation", "e": "e-Konjugation", "i": "i-Konjugation",
 # inf, deutsch, Konjugation, Wortstamm ohne Bindevokal, 1. Sg. Präsens, 1. Sg. Perfekt
 VERBEN = [
  ("rogāre", "fragen", "a", "rog", "rogō", "rogāvī"),
+ ("habitāre", "wohnen, bewohnen", "a", "habit", "habitō", "habitāvī"),
  ("vocāre", "rufen", "a", "voc", "vocō", "vocāvī"),
  ("pugnāre", "kämpfen", "a", "pugn", "pugnō", "pugnāvī"),
  ("adiuvāre", "unterstützen, helfen", "a", "adiuv", "adiuvō", "adiūvī"),
@@ -17,6 +18,7 @@ VERBEN = [
  ("dubitāre", "zögern", "a", "dubit", "dubitō", "dubitāvī"),
  ("temptāre", "versuchen", "a", "tempt", "temptō", "temptāvī"),
  ("vidēre", "sehen", "e", "vid", "videō", "vīdī"),
+ ("prōvidēre", "voraussehen, vorhersehen", "e", "prōvid", "prōvideō", "prōvīdī"),
  ("habēre", "haben", "e", "hab", "habeō", "habuī"),
  ("timēre", "fürchten", "e", "tim", "timeō", "timuī"),
  ("tenēre", "halten", "e", "ten", "teneō", "tenuī"),
@@ -28,7 +30,11 @@ VERBEN = [
  ("fugere", "fliehen", "g", "fug", "fugiō", "fūgī"),
  ("quaerere", "suchen", "k", "quaer", "quaerō", "quaesīvī"),
  ("dēligere", "auswählen", "k", "dēlig", "dēligō", "dēlēgī"),
- ("īnstruere", "aufstellen, ausrüsten", "k", "īnstru", "īnstruō", "īnstrūxī"),
+ ("īnstituere", "errichten, veranstalten, ausrichten", "k", "īnstitu", "īnstituō", "īnstituī"),
+ ("cōgnōscere", "erfahren, erkennen", "k", "cōgnōsc", "cōgnōscō", "cōgnōvī"),
+ ("cōnsistere", "haltmachen, sich aufstellen", "k", "cōnsist", "cōnsistō", "cōnstitī"),
+ ("cōnsīdere", "sich hinsetzen, sich niederlassen", "k", "cōnsīd", "cōnsīdō", "cōnsēdī"),
+ ("cēdere", "gehen, (zurück)weichen, nachgeben", "k", "cēd", "cēdō", "cessī"),
  ("relinquere", "verlassen", "k", "relinqu", "relinquō", "relīquī"),
  ("vincere", "siegen, besiegen", "k", "vinc", "vincō", "vīcī"),
  ("dīcere", "sagen", "k", "dīc", "dīcō", "dīxī"),
@@ -51,10 +57,18 @@ IRR = {
    pr=["eō", "īs", "it", "īmus", "ītis", "eunt"],
    im=["ībam", "ībās", "ībat", "ībāmus", "ībātis", "ībant"],
    fu=["ī[b]ō", "ī[bi]s", "ī[bi]t", "ī[bi]mus", "ī[bi]tis", "ī[bu]nt"]),
- "adīre": dict(de="herangehen", lern="adīre, adeō, adiī", ghost=True,
+ "adīre": dict(de="herangehen, sich nähern", lern="adīre, adeō, adiī", ghost=True,
    pr=["adeō", "adīs", "adit", "adīmus", "adītis", "adeunt"],
    im=["adībam", "adībās", "adībat", "adībāmus", "adībātis", "adībant"],
    fu=["adī[b]ō", "adī[bi]s", "adī[bi]t", "adī[bi]mus", "adī[bi]tis", "adī[bu]nt"]),
+ "exīre": dict(de="hinausgehen, verlassen", lern="exīre, exeō, exiī", ghost=True,
+   pr=["exeō", "exīs", "exit", "exīmus", "exītis", "exeunt"],
+   im=["exībam", "exībās", "exībat", "exībāmus", "exībātis", "exībant"],
+   fu=["exī[b]ō", "exī[bi]s", "exī[bi]t", "exī[bi]mus", "exī[bi]tis", "exī[bu]nt"]),
+ "subīre": dict(de="ertragen, auf sich nehmen", lern="subīre, subeō, subiī", ghost=True,
+   pr=["subeō", "subīs", "subit", "subīmus", "subītis", "subeunt"],
+   im=["subībam", "subībās", "subībat", "subībāmus", "subībātis", "subībant"],
+   fu=["subī[b]ō", "subī[bi]s", "subī[bi]t", "subī[bi]mus", "subī[bi]tis", "subī[bu]nt"]),
  "adesse": dict(de="da sein, helfen", lern="adesse, adsum, adfuī",
    pr=["adsum", "ades", "adest", "adsumus", "adestis", "adsunt"],
    im=["aderam", "aderās", "aderat", "aderāmus", "aderātis", "aderant"],
@@ -131,7 +145,7 @@ def _check():
     # Lektionstext Z. 11–16 (Odas Arbeitsblatt)
     assert F("vidēre")["fu"][0] == "vidēbō" and F("adiuvāre")["fu"][2] == "adiuvābit"
     assert F("habēre")["fu"][3] == "habēbimus" and F("facere")["fu"][3] == "faciēmus"
-    assert F("dēligere")["fu"][0] == "dēligam" and F("īnstruere")["fu"][3] == "īnstruēmus"
+    assert F("dēligere")["fu"][0] == "dēligam" and F("īnstituere")["fu"][3] == "īnstituēmus"
     assert F("esse")["fu"][5] == "erunt"
     # Begleitbuch S. 46 Beispiele: habēbimus, vincētis
     assert F("vincere")["fu"][4] == "vincētis"
@@ -144,6 +158,8 @@ def _check():
     assert F("rogāre")["im"][2] == "rogābat" and F("vidēre")["im"][0] == "vidēbam"
     assert F("pūnīre")["fu"][2] == "pūniet" and F("venīre")["fu"][4] == "veniētis"
     assert F("posse")["fu"] == ["poterō", "poteris", "poterit", "poterimus", "poteritis", "poterunt"]
+    assert F("exīre")["fu"][2] == "exībit" and F("subīre")["fu"][5] == "subībunt" and F("cōgnōscere")["fu"][0] == "cōgnōscam"
+    assert F("prōvidēre")["fu"][1] == "prōvidēbis" and F("habitāre")["fu"][5] == "habitābunt" and F("cēdere")["pr"][2] == "cēdit"
     assert F("īre")["fu"] == ["ībō", "ībis", "ībit", "ībimus", "ībitis", "ībunt"]
     # Keine Form darf in zwei Tempora gleich sein (sonst wäre "bestimme das Tempus" nicht eindeutig)
     for inf in ALLE:

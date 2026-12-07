@@ -12,65 +12,113 @@ VER = "1"
 ARBEIT = "Donnerstag, 10.12."
 
 TOPICS = [
- dict(id="l1", file="vokabeln.html", nav="1 Vokabeln", title="Vokabeln: die Checkliste", dur="15 Minuten", desc="labor, pūnīre, sinere, hostis … und die Wörter aus dem Text."),
- dict(id="l2", file="gespenst.html", nav="2 Gespenst", title="Das Futur, Teil 1: das Gespenst (bo, bi, bu)", dur="15 Minuten", desc="a- und e-Konjugation: rogābō, vidēbis …"),
- dict(id="l3", file="kamel.html", nav="3 Kamel", title="Das Futur, Teil 2: das Kamel (am, ē, e)", dur="15 Minuten", desc="i-, gemischte und konsonantische Konjugation: audiam, capiēs, quaeret …"),
- dict(id="l4", file="esse.html", nav="4 esse, posse, īre", title="Futur von esse, posse und īre", dur="10 Minuten", desc="erō, poterō, ībō – und adesse, adīre."),
- dict(id="l5", file="achtung.html", nav="5 Achtung!", title="Präsens, Imperfekt oder Futur?", dur="15 Minuten", desc="Die gemeinen Verwechslungen: vidēs, quaeret, erat …"),
- dict(id="l6", file="uebersetzen.html", nav="6 Übersetzen", title="Futur übersetzen (T7 und T8)", dur="10 Minuten", desc="werden + Infinitiv, mox, und futūra = die Zukunft."),
- dict(id="l7", file="aeneas.html", nav="7 Aeneas", title="Aeneas in Italien (Sachinfo S. 96)", dur="15 Minuten", desc="Unterwelt, Lavinia, Turnus – und warum Aeneas für Rom so wichtig ist."),
- dict(id="l8", file="ipse.html", nav="8 ipse", title="Extra: ipse (S. 60)", dur="5 Minuten", desc="Nicht auf der Checkliste. Nur wenn du noch Zeit hast."),
+ dict(id="l1", file="vokabeln.html", nav="Checkliste", title="Vokabeln: die Checkliste", dur="10 Minuten", desc="labor, pūnīre, sinere, hostis … und die Verben aus dem Text."),
+ dict(id="lv", file="vokabeln-13.html", nav="Vokabeln L13", title="Vokabeln: Lektion 13 (S. 174)", dur="20 Minuten", desc="Alle neuen Wörter aus dem Buch, von post bis cēdere."),
+ dict(id="l2", file="gespenst.html", nav="Gespenst", title="Das Futur, Teil 1: das Gespenst (bo, bi, bu)", dur="15 Minuten", desc="a- und e-Konjugation: rogābō, vidēbis …"),
+ dict(id="l3", file="kamel.html", nav="Kamel", title="Das Futur, Teil 2: das Kamel (am, ē, e)", dur="15 Minuten", desc="i-, gemischte und konsonantische Konjugation: audiam, capiēs, quaeret …"),
+ dict(id="l4", file="esse.html", nav="esse, posse, īre", title="Futur von esse, posse und īre", dur="10 Minuten", desc="erō, poterō, ībō – und adesse, adīre."),
+ dict(id="l5", file="achtung.html", nav="Achtung!", title="Präsens, Imperfekt oder Futur?", dur="15 Minuten", desc="Die gemeinen Verwechslungen: vidēs, quaeret, erat …"),
+ dict(id="l6", file="uebersetzen.html", nav="Übersetzen", title="Futur übersetzen (T7 und T8)", dur="10 Minuten", desc="werden + Infinitiv, mox, und futūra = die Zukunft."),
+ dict(id="l7", file="aeneas.html", nav="Aeneas", title="Aeneas in Italien (Sachinfo S. 96)", dur="15 Minuten", desc="Unterwelt, Lavinia, Turnus – und warum Aeneas für Rom so wichtig ist."),
+ dict(id="l8", file="ipse.html", nav="ipse", title="Extra: ipse (S. 60)", dur="5 Minuten", desc="Nicht auf der Checkliste. Nur wenn du noch Zeit hast."),
 ]
 EXTRA = [
- dict(id="gem", file="gemischt.html", nav="9 Großes Quiz", title="Großes Quiz: alles gemischt", dur="15 Minuten", desc="Jedes Mal 30 zufällige Fragen aus allen Themen."),
- dict(id="probe", file="probe.html", nav="10 Probe-Arbeit", title="Probe-Arbeit", dur="45 Minuten", desc="Wie die echte Arbeit, auf Papier. Am besten am Mittwoch."),
+ dict(id="gem", file="gemischt.html", nav="Großes Quiz", title="Großes Quiz: alles gemischt", dur="15 Minuten", desc="Jedes Mal 30 zufällige Fragen aus allen Themen."),
+ dict(id="probe", file="probe.html", nav="Probe-Arbeit", title="Probe-Arbeit", dur="45 Minuten", desc="Wie die echte Arbeit, auf Papier. Am besten am Mittwoch."),
 ]
 STEPS = TOPICS + EXTRA
+for _i, _s in enumerate(STEPS):
+    _s["nav"] = f"{_i+1} {_s['nav']}"
 
 
 # ---------------------------------------------------------------- Vokabeln
-# [Lernform, Deutsch, Merke, Checkliste?]
-VOK = [
- ["labor, labōris m.", "die Mühe, die Anstrengung", "", 1],
- ["pūnīre, pūniō, pūnīvī", "bestrafen", "i-Konjugation → Futur: pūniam, pūniēs, pūniet …", 1],
- ["sinere, sinō, sīvī", "erlauben, zulassen", "Auf der Checkliste ist die Perfektform abgeschnitten. Sie heißt sīvī.", 1],
- ["dēbēre, dēbeō, dēbuī", "müssen", "", 1],
- ["hostis, hostis m.", "der Feind", "Plural hostēs = die Feinde (Gen. Pl. hostium)", 1],
- ["prīmum (Adv.)", "zunächst, zuerst", "", 1],
- ["saevus, -a, -um", "wild, heftig", "", 1],
- ["eius", "sein, ihr", "eius zeigt auf eine andere Person als das Subjekt. Gehört es dem Subjekt selbst, heißt es suus.", 1],
- ["pugnāre, pugnō, pugnāvī", "kämpfen", "a-Konjugation → Futur: pugnābō, pugnābis …", 1],
- ["mox (Adv.)", "bald", "Steht mox beim Futur, darfst du mit Präsens übersetzen (T7).", 0],
- ["vidēre, videō, vīdī", "sehen", "Aus dem Lektionstext: vidēbō = ich werde sehen", 0],
- ["adiuvāre, adiuvō, adiūvī", "unterstützen, helfen", "Aus dem Lektionstext: adiuvābit = er wird helfen", 0],
- ["habēre, habeō, habuī", "haben", "Aus dem Lektionstext: habēbimus = wir werden haben", 0],
- ["facere, faciō, fēcī", "machen, tun", "Aus dem Lektionstext: faciēmus = wir werden machen", 0],
- ["dēligere, dēligō, dēlēgī", "auswählen", "Aus dem Lektionstext: dēligam = ich werde auswählen", 0],
- ["īnstruere, īnstruō, īnstrūxī", "aufstellen, ausrüsten", "Aus dem Lektionstext: īnstruēmus = wir werden aufstellen", 0],
+import re as _re
+# [Lernform, Deutsch, Merke]
+CHECK = [
+ ["labor, labōris m.", "die Mühe, die Anstrengung", ""],
+ ["pūnīre, pūniō, pūnīvī", "bestrafen", "i-Konjugation → Futur: pūniam, pūniēs, pūniet …"],
+ ["sinere, sinō, sīvī", "erlauben, zulassen", "Auf der Checkliste ist die Perfektform abgeschnitten. Sie heißt sīvī."],
+ ["dēbēre, dēbeō, dēbuī", "müssen", ""],
+ ["hostis, hostis m.", "der Feind", "Gen. Pl. hostium · Plural hostēs = die Feinde"],
+ ["prīmum (Adv.)", "zunächst, zuerst", ""],
+ ["saevus, -a, -um", "wild, heftig", ""],
+ ["eius", "sein, ihr", "eius zeigt auf eine andere Person als das Subjekt. Gehört es dem Subjekt selbst, heißt es suus."],
+ ["pugnāre, pugnō, pugnāvī", "kämpfen", "a-Konjugation → Futur: pugnābō, pugnābis …"],
 ]
-def vk(v): return v[0].split(",")[0].replace(" (Adv.)", "")
+TEXT = [  # schon bekannt, stehen im Lektionstext im Futur
+ ["vidēre, videō, vīdī", "sehen", "Im Lektionstext: vidēbō = ich werde sehen"],
+ ["adiuvāre, adiuvō, adiūvī", "unterstützen, helfen", "Im Lektionstext: adiuvābit = er wird helfen"],
+ ["habēre, habeō, habuī", "haben", "Im Lektionstext: habēbimus = wir werden haben"],
+ ["facere, faciō, fēcī", "machen, tun", "Im Lektionstext: faciēmus = wir werden machen"],
+]
+L13 = [  # Buch S. 174–175
+ ["post (Präp. + Akk.)", "nach", "post bellum = nach dem Krieg"],
+ ["error, errōris m.", "die Irrfahrt", "Englisch: error (der Fehler)"],
+ ["exīre, exeō, exiī", "hinausgehen, herausgehen, verlassen", "Futur wie īre: exībō, exībis …"],
+ ["habitāre, habitō", "wohnen, bewohnen", ""],
+ ["futūrus, -a, -um", "zukünftig", "futūra (Neutrum Plural) = die Zukunft (T8)"],
+ ["voluntās, voluntātis f.", "der Wille, der Wunsch", ""],
+ ["cōgnōscere, cōgnōscō, cōgnōvī", "erfahren, erkennen", ""],
+ ["ipse, ipsa, ipsum", "selbst, persönlich, direkt, unmittelbar", "Demonstrativpronomen (Thema ipse)"],
+ ["cōnsistere, cōnsistō, cōnstitī", "haltmachen, sich aufstellen", ""],
+ ["tempus, temporis n.", "die Zeit, der Zeitpunkt", ""],
+ ["deinde (Adv.)", "hierauf, dann", ""],
+ ["prōvidēre, prōvideō, prōvīdī", "voraussehen, vorhersehen", ""],
+ ["quandō? (Adv.)", "wann?", "Quandō patriam novam habēbimus?"],
+ ["fīnis, fīnis m.", "das Ende, das Ziel", "Gen. Pl. fīnium · Deutsch: das Finale"],
+ ["tot", "so viele", ""],
+ ["cōnsīdere, cōnsīdō, cōnsēdī", "sich hinsetzen, sich niederlassen", ""],
+ ["grātia, grātiae f.", "der Dank", "grātiam habēre = dankbar sein"],
+ ["īnstituere, īnstituō, īnstituī", "veranstalten, ausrichten; errichten", "Im Lektionstext im Futur: īnstituēmus"],
+ ["dēligere, dēligō, dēlēgī", "auswählen", "Im Lektionstext: dēligam = ich werde auswählen"],
+ ["subīre, subeō, subiī", "ertragen, auf sich nehmen", "Futur wie īre: subībō, subībis …"],
+ ["adīre, adeō, adiī", "an jdn. herangehen, sich jdm. nähern; auf sich nehmen", "Futur wie īre: adībō, adībis …"],
+ ["terra, terrae f.", "die Erde, das Land", ""],
+ ["in (Präp. + Akk.)", "in (… hinein); gegen; nach", "Mit Ablativ heißt in: in, an, auf (Wo?)."],
+ ["mox (Adv.)", "bald", "Steht mox beim Futur, darfst du mit Präsens übersetzen (T7)."],
+ ["hostis, hostis m.", "der Feind", "Gen. Pl. hostium · steht auch auf der Checkliste"],
+ ["bellum, bellī n.", "der Krieg", ""],
+ ["adesse, adsum, adfuī", "da sein, anwesend sein; (+ Dat.) jdm. beistehen, helfen", "Futur: aderō, aderis …"],
+ ["cēdere, cēdō, cessī", "gehen, (zurück)weichen; nachgeben", ""],
+]
+WDH = [  # Wiederholungskasten S. 174
+ ["cūnctī, -ae, -a (Pl.)", "alle", ""],
+ ["prope (Präp. + Akk.)", "nahe bei", ""],
+ ["praeclārus, -a, -um", "berühmt, ausgezeichnet", ""],
+ ["vōx, vōcis f.", "die Stimme", ""],
+ ["semper (Adv.)", "immer", ""],
+ ["obsecrāre, obsecrō", "anflehen", ""],
+]
+EIGEN = "Italia (Italien) · Cūmae, Cūmārum f. Pl. (Kolonie in Kampanien) · Apollō, Apollinis m. (Apoll, ein Gott) · Sibylla (Sibylle, eine Seherin) · Latium, Latiī n. (Region um Rom) · Iūnō, Iūnōnis f. (Juno, eine Göttin)"
+ALLVOK = CHECK + TEXT + L13 + WDH
 
-def vok_cards():
-    c = [[f'<span class="lat">{v[0]}</span>', v[1] + (f'<br><small>{v[2]}</small>' if v[2] else "")] for v in VOK]
-    c += [[v[1], f'<span class="lat">{v[0]}</span>' + (f'<br><small>{v[2]}</small>' if v[2] else "")] for v in VOK]
+def vk(v): return _re.sub(r"\s*\(.*?\)", "", v[0].split(",")[0]).strip()
+def parts(de): return {_re.sub(r"\(.*?\)|jdm\.|jdn\.|\+ Dat\.", "", x).strip() for x in _re.split(r"[,;]", de)} - {""}
+def same(a, b): return bool(parts(a[1]) & parts(b[1])) or vk(a) == vk(b)
+
+def vtab(lst):
+    return '<div class="tbl"><table><tr><th>Latein</th><th>Deutsch</th></tr>' + "".join(
+        f'<tr><td class="lat">{v[0]}</td><td>{v[1]}{f"<br><small>{v[2]}</small>" if v[2] else ""}</td></tr>' for v in lst) + "</table></div>"
+
+def vok_cards(lst):
+    c = [[f'<span class="lat">{v[0]}</span>', v[1] + (f'<br><small>{v[2]}</small>' if v[2] else "")] for v in lst]
+    c += [[v[1], f'<span class="lat">{v[0]}</span>' + (f'<br><small>{v[2]}</small>' if v[2] else "")] for v in lst]
     return c
 
-def vok_quiz():
-    rnd = random.Random(13)
+def vok_quiz(lst, seed, n_back=99):
+    rnd = random.Random(seed)
     q = []
-    for v in VOK:
-        others = [o[1] for o in VOK if o is not v]
-        q.append([f'Was heißt <span class="lat">{v[0]}</span>?', [v[1]] + rnd.sample(others, 3), v[2] or f"{vk(v)} = {v[1]}"])
-    for v in VOK[:9]:
-        others = [vk(o) for o in VOK if o is not v]
-        q.append([f"Wie heißt „{v[1]}“ auf Latein?", [vk(v)] + rnd.sample(others, 3), f'Lernform: <span class="lat">{v[0]}</span>'])
-    q += [
-     ["Was heißt <span class=\"lat\">hostēs</span>?", ["die Feinde", "der Feind", "die Gäste", "die Mühen"], "hostis = der Feind, Plural hostēs = die Feinde."],
-     ["Latīnus rēx est. Aenēās fīliam <b>eius</b> amat. Wessen Tochter liebt Aeneas?", ["die Tochter von Latinus", "seine eigene Tochter", "die Tochter der Sibylle", "Das kann man nicht sagen."], "eius zeigt nicht auf das Subjekt (Aeneas), sondern auf jemand anderen: hier Latinus. Seine eigene Tochter wäre fīliam suam."],
-     ["Welche Perfektform hat sinere?", ["sīvī", "sinuī", "sinēvī", "sīnī"], "sinere, sinō, sīvī – erlauben, zulassen."],
-    ]
+    for v in lst:
+        others = [o[1] for o in ALLVOK if not same(o, v)]
+        q.append([f'Was heißt <span class="lat">{v[0]}</span>?', [v[1]] + rnd.sample(sorted(set(others)), 3), v[2] or f"{vk(v)} = {v[1]}"])
+    for v in lst[:n_back]:
+        others = [vk(o) for o in ALLVOK if not same(o, v)]
+        q.append([f"Wie heißt „{v[1]}“ auf Latein?", [vk(v)] + rnd.sample(sorted(set(others)), 3), f'Lernform: <span class="lat">{v[0]}</span>'])
     return q
 
+def vok_typing(lst):
+    """[[erlaubte Antworten], Deutsch, Lernform] – Wörter mit gleicher Bedeutung zählen auch."""
+    return [[sorted({vk(o) for o in ALLVOK if same(o, v)}), v[1], v[0]] for v in lst]
 
 # ---------------------------------------------------------------- Tabellen
 def ftab(infs, tense="fu", marked=True, de=True):
@@ -96,13 +144,19 @@ def vergleich(inf):
 LESEN = {}
 LESEN["l1"] = """
 <div class="box merke"><h3>Das musst du wissen</h3>
-<p>Auf der Checkliste stehen neun Vokabeln, die für die Arbeit <b>besonders wichtig</b> sind. Dazu kommen alle Vokabeln von Lektion 13 aus deinem Buch.</p>
+<p>Auf der Checkliste stehen neun Vokabeln, die für die Arbeit <b>besonders wichtig</b> sind. Dazu kommen alle Vokabeln von Lektion 13 (nächstes Thema).</p>
 <p>Lerne immer die <b>ganze Lernform</b> mit, also bei Verben auch die 1. Person und das Perfekt. Daran erkennst du die Konjugation, und die brauchst du fürs Futur!</p></div>
-""" + '<div class="box"><h3>Die Checkliste</h3><div class="tbl"><table><tr><th>Latein</th><th>Deutsch</th></tr>' + "".join(
-    f'<tr><td class="lat">{v[0]}</td><td>{v[1]}{f"<br><small>{v[2]}</small>" if v[2] else ""}</td></tr>' for v in VOK if v[3]) + "</table></div></div>" + \
-'<div class="box"><h3>Wörter aus dem Lektionstext (wichtig fürs Futur)</h3><div class="tbl"><table><tr><th>Latein</th><th>Deutsch</th></tr>' + "".join(
-    f'<tr><td class="lat">{v[0]}</td><td>{v[1]}{f"<br><small>{v[2]}</small>" if v[2] else ""}</td></tr>' for v in VOK if not v[3]) + "</table></div>" + \
-'<p class="meta">Die restlichen Vokabeln von Lektion 13 stehen in deinem Buch. Lern sie zusätzlich mit deinen Karteikarten.</p></div>'
+""" + '<div class="box"><h3>Die Checkliste</h3>' + vtab(CHECK) + '</div>' + \
+'<div class="box"><h3>Schon bekannt: Diese Verben stehen im Lektionstext im Futur</h3>' + vtab(TEXT) + '</div>'
+
+LESEN["lv"] = """
+<div class="box merke"><h3>Das musst du wissen</h3>
+<p>Das sind alle neuen Wörter von Lektion 13 aus dem Buch (S. 174–175). Lies sie einmal laut, dann übst du mit Karten, Tippen und Quiz.</p>
+<p><b>Tipp:</b> exīre, subīre und adīre sind Zusammensetzungen von īre. Sie bilden das Futur wie das Gespenst: exībō, subībō, adībō.</p></div>
+<div class="box"><h3>Wiederholung (steht oben auf der Seite)</h3>""" + vtab(WDH) + """</div>
+<div class="box"><h3>Die neuen Wörter</h3>""" + vtab(L13) + """</div>
+<div class="box"><h3>Eigennamen</h3><p>""" + EIGEN + """</p></div>
+"""
 
 LESEN["l2"] = f"""
 <div class="box merke"><h3>Das musst du wissen</h3>
@@ -144,7 +198,7 @@ LESEN["l3"] = f"""
 <p class="latbig">Merksatz: Bei a und e ruft das Gespenst. Bei i, gemischt und konsonantisch läuft das Kamel.</p></div>
 <div class="box"><h3>Aus dem Lektionstext (Z. 11–16)</h3>
 <div class="vs"><div><b>👻 Gespenst</b><br><span class="lat">vidē<b class="tz">b</b>ō, adiuvā<b class="tz">bi</b>t, habē<b class="tz">bi</b>mus</span></div>
-<div><b>🐪 Kamel</b><br><span class="lat">dēlig<b class="tz">a</b>m, faci<b class="tz">ē</b>mus, īnstru<b class="tz">ē</b>mus</span></div></div>
+<div><b>🐪 Kamel</b><br><span class="lat">dēlig<b class="tz">a</b>m, faci<b class="tz">ē</b>mus, īnstitu<b class="tz">ē</b>mus</span></div></div>
 <p class="meta">Und <span class="lat">erunt</span> ist das Futur von esse. Das kommt im nächsten Thema.</p></div>
 """
 
@@ -156,7 +210,7 @@ LESEN["l4"] = f"""
 <div class="box"><h3>Tipps zum Merken</h3>
 <ul><li><b>posse</b> = <b>pot</b> + Formen von esse: pot-erō, pot-eris … pot-erunt.</li>
 <li>esse: <span class="lat">erō, eris, erit, erimus, eritis, erunt</span>. Nicht verwechseln mit dem Imperfekt <span class="lat">eram, erās, erat …</span> (mit a!).</li>
-<li><b>Komposita</b> (zusammengesetzte Wörter) gehen genauso: <span class="lat">adīre → adībō</span>, <span class="lat">adesse → aderō</span>.</li></ul></div>
+<li><b>Komposita</b> (zusammengesetzte Wörter) gehen genauso: <span class="lat">adīre → adībō</span>, <span class="lat">exīre → exībō</span>, <span class="lat">subīre → subībō</span>, <span class="lat">adesse → aderō</span>.</li></ul></div>
 """
 
 LESEN["l5"] = f"""
@@ -260,7 +314,8 @@ LESEN["l8"] = """
 
 # ---------------------------------------------------------------- Karten
 CARDS = {
-"l1": vok_cards(),
+"l1": vok_cards(CHECK + TEXT),
+"lv": vok_cards(WDH + L13),
 "l2": [
  ["Was ist das Futur?", "Ein Tempus der Zukunft. Deutsch: werden + Grundform (ich werde fragen)."],
  ["Für welche Konjugationen gilt das bo-bi-bu-Futur (Gespenst)?", "Für die a- und die e-Konjugation. (Und für īre: ībō.)"],
@@ -280,7 +335,7 @@ CARDS = {
  ["Futur von quaerere, 3. P. Pl.", "quaerent – sie werden suchen"],
  ["Futur von facere, 1. P. Pl.", "faciēmus – wir werden machen"],
  ["Wie erkennst du die e-Konjugation an der Lernform?", "An der 1. Person mit -eō: videō, habeō. Dann gilt das Gespenst (vidēbō)."],
- ["dēligam, īnstruēmus: welches Futur?", "Kamel-Futur. dēligere und īnstruere sind konsonantische Konjugation."],
+ ["dēligam, īnstituēmus: welches Futur?", "Kamel-Futur. dēligere und īnstituere sind konsonantische Konjugation."],
 ],
 "l4": [
  ["Futur von esse", "erō, eris, erit, erimus, eritis, erunt"],
@@ -290,6 +345,7 @@ CARDS = {
  ["erat oder erit: Was ist Futur?", "erit (er wird sein). erat ist Imperfekt (er war)."],
  ["Futur von adīre, 1. P. Sg.", "adībō – ich werde herangehen"],
  ["Futur von adesse, 1. P. Sg.", "aderō – ich werde da sein"],
+ ["Futur von exīre und subīre, 1. P. Sg.", "exībō, subībō – wie īre (Gespenst)"],
  ["poterit", "er/sie/es wird können"],
 ],
 "l5": [
@@ -335,7 +391,19 @@ CARDS = {
 
 
 # ---------------------------------------------------------------- Quiz (erste Antwort richtig)
-QUIZ = {"l1": vok_quiz()}
+QUIZ = {"l1": vok_quiz(CHECK + TEXT, 13, 9) + [
+ ["Was heißt <span class=\"lat\">hostēs</span>?", ["die Feinde", "der Feind", "die Gäste", "die Mühen"], "hostis = der Feind, Plural hostēs = die Feinde."],
+ ["Latīnus rēx est. Aenēās fīliam <b>eius</b> amat. Wessen Tochter liebt Aeneas?", ["die Tochter von Latinus", "seine eigene Tochter", "die Tochter der Sibylle", "Das kann man nicht sagen."], "eius zeigt nicht auf das Subjekt (Aeneas), sondern auf jemand anderen: hier Latinus. Seine eigene Tochter wäre fīliam suam."],
+ ["Welche Perfektform hat sinere?", ["sīvī", "sinuī", "sinēvī", "sīnī"], "sinere, sinō, sīvī – erlauben, zulassen."],
+], "lv": vok_quiz(L13 + WDH, 174) + [
+ ["Was heißt <span class=\"lat\">grātiam habēre</span>?", ["dankbar sein", "Gnade haben", "gratulieren", "Dank verlangen"], "grātia = der Dank. grātiam habēre = dankbar sein."],
+ ["Was heißt <span class=\"lat\">error</span> in Lektion 13?", ["die Irrfahrt", "der Fehler", "der Irrtum im Test", "der Zorn"], "Im Englischen heißt error „Fehler“. Im Buch lernst du: die Irrfahrt."],
+ ["Welches Geschlecht hat <span class=\"lat\">tempus, temporis</span>?", ["Neutrum", "Maskulinum", "Femininum", "Es hat keins."], "tempus, temporis n. – wie corpus oder nōmen."],
+ ["Wie heißt der Genitiv Plural von <span class=\"lat\">fīnis</span>?", ["fīnium", "fīnum", "fīnōrum", "fīnārum"], "fīnis bildet den Gen. Pl. auf -ium, genauso wie hostis → hostium."],
+ ["Wie heißt das Futur von <span class=\"lat\">exīre</span> in der 3. P. Sg.?", ["exībit", "exiet", "exībat", "exit"], "exīre geht wie īre: exībō, exībis, exībit …"],
+ ["Was ist <span class=\"lat\">Cūmae</span>?", ["eine Kolonie in Kampanien", "eine Göttin", "die Region um Rom", "ein Fluss"], "In Cūmae lebt die Sibylle. Latium ist die Region um Rom."],
+ ["Was heißt <span class=\"lat\">in</span> mit Akkusativ?", ["in (… hinein), gegen, nach", "in, an, auf (Wo?)", "nahe bei", "nach (zeitlich, wie post)"], "in + Akk.: Wohin? in Italiam = nach Italien. in + Abl.: Wo?"],
+]}
 QUIZ["l2"] = [
  ["Für welche Konjugationen gilt das bo-bi-bu-Futur?", ["a- und e-Konjugation", "i- und konsonantische Konjugation", "nur die a-Konjugation", "alle Konjugationen"], "Das Gespenst ruft bei der a- und e-Konjugation. (Auch īre: ībō.)"],
  ["Wie heißt das Futur von rogāre in der 1. P. Sg.?", ["rogābō", "rogābam", "rogābit", "rogam"], "rogā + b + ō. rogābam wäre Imperfekt."],
@@ -358,7 +426,7 @@ QUIZ["l3"] = [
  ["Welches Futur hat vidēre, videō?", ["Gespenst: vidēbō", "Kamel: videam", "Kamel: vidam", "Gespenst: vidēbam"], "videō hat ein e: e-Konjugation → Gespenst."],
  ["Welches Futur hat vincere, vincō?", ["Kamel: vincam", "Gespenst: vincēbō", "Gespenst: vincābō", "Kamel: vincēbam"], "vincere ist konsonantisch → Kamel. Vgl. Hostēs vincētis."],
  ["Welches Futur hat pūnīre, pūniō?", ["Kamel: pūniam", "Gespenst: pūnībō", "Gespenst: pūniēbō", "Kamel: pūnam"], "i-Konjugation → Kamel: pūniam, pūniēs, pūniet …"],
- ["Wie heißt das Futur von īnstruere in der 1. P. Pl.?", ["īnstruēmus", "īnstruimus", "īnstruēbimus", "īnstruāmus"], "īnstru + ē + mus. Steht so im Lektionstext."],
+ ["Wie heißt das Futur von īnstituere in der 1. P. Pl.?", ["īnstituēmus", "īnstituimus", "īnstituēbimus", "īnstituāmus"], "īnstitu + ē + mus. Steht so im Lektionstext."],
 ]
 QUIZ["l4"] = [
  ["Was heißt erunt?", ["sie werden sein", "sie waren", "sie sind", "sie sind gewesen"], "erunt ist Futur von esse. erant = sie waren, sunt = sie sind."],
@@ -428,14 +496,14 @@ def trainer_data():
     return dict(V=V, P=P, W=WERDEN, K=KONJ,
         sets=dict(bo=[v[0] for v in VERBEN if v[2] in "ae"],
                   ka=[v[0] for v in VERBEN if v[2] in "igk"],
-                  irr=["esse", "posse", "īre", "adīre", "adesse"],
-                  sort=[v[0] for v in VERBEN] + ["īre", "adīre"],
+                  irr=["esse", "posse", "īre", "adīre", "exīre", "subīre", "adesse"],
+                  sort=[v[0] for v in VERBEN] + ["īre", "adīre", "exīre", "subīre"],
                   all=ALLE),
         trap=[["vidēre", "pr", 1], ["vidēre", "pr", 3], ["habēre", "pr", 4], ["quaerere", "fu", 2], ["quaerere", "pr", 2],
               ["quaerere", "fu", 5], ["audīre", "fu", 5], ["audīre", "pr", 5], ["capere", "fu", 1], ["capere", "pr", 1],
               ["rogāre", "im", 2], ["rogāre", "fu", 2], ["vocāre", "im", 5], ["esse", "im", 2], ["esse", "fu", 2],
               ["esse", "im", 5], ["esse", "fu", 5], ["īre", "im", 2], ["īre", "fu", 2], ["īre", "pr", 2], ["vincere", "fu", 4], ["dīcere", "fu", 0]],
-        vok=[[vk(v), v[1], v[0]] for v in VOK])
+        vok=dict(check=vok_typing(CHECK + TEXT), l13=vok_typing(L13 + WDH)))
 
 
 # ---------------------------------------------------------------- Probe-Arbeit
@@ -525,7 +593,7 @@ svg.ar{position:absolute;left:0;top:0;width:297mm;height:210mm;pointer-events:no
 <tr><td class="lat">erimus</td><td class="lat">poterimus</td><td class="lat">ībimus</td></tr>
 <tr><td class="lat">eritis</td><td class="lat">poteritis</td><td class="lat">ībitis</td></tr>
 <tr><td class="lat">erunt</td><td class="lat">poterunt</td><td class="lat">ībunt</td></tr></table>
-<p>adesse → <span class="lat">aderō</span> · adīre → <span class="lat">adībō</span></p></div>
+<p>adesse → <span class="lat">aderō</span> · adīre → <span class="lat">adībō</span> · exīre → <span class="lat">exībō</span></p></div>
 
 <div class="b" style="left:9mm;top:86mm;width:92mm;height:40mm"><h2 class="c6">🔍 Gespenst oder Kamel?</h2>
 <p>Schau auf die Lernform:</p>
@@ -640,11 +708,12 @@ def write(name, text):
 
 # Trainer pro Thema: (Überschrift, Hinweis, HTML)
 TRAINER = {
- "l1": [("Vokabeln tippen", "Du siehst das deutsche Wort. Tippe das lateinische Wort (nur das erste Wort der Lernform). Längenstriche wie ā musst du nicht tippen.", '<div class="box" data-trainer="vok"></div>')],
+ "l1": [("Vokabeln tippen", "Du siehst das deutsche Wort. Tippe das lateinische Wort (nur das erste Wort der Lernform). Längenstriche wie ā musst du nicht tippen.", '<div class="box" data-trainer="vok" data-set="check"></div>')],
+ "lv": [("Vokabeln tippen", "Du siehst das deutsche Wort. Tippe das lateinische Wort (nur das erste Wort der Lernform). Längenstriche wie ā musst du nicht tippen.", '<div class="box" data-trainer="vok" data-set="l13"></div>')],
  "l2": [("Futur bilden", "Bilde die Futurform und tippe sie ein. Längenstriche musst du nicht tippen.", '<div class="box" data-trainer="build" data-set="bo"></div>')],
  "l3": [("Gespenst oder Kamel?", "Schau dir die Lernform an. Welches Futur hat das Verb?", '<div class="box" data-trainer="sort"></div>'),
         ("Futur bilden", "Jetzt mit dem Kamel. Tippe die Form ein.", '<div class="box" data-trainer="build" data-set="ka"></div>')],
- "l4": [("Futur bilden", "esse, posse, īre, adesse und adīre. Tippe die Form ein.", '<div class="box" data-trainer="build" data-set="irr"></div>')],
+ "l4": [("Futur bilden", "esse, posse, īre, adesse, adīre, exīre und subīre. Tippe die Form ein.", '<div class="box" data-trainer="build" data-set="irr"></div>')],
  "l5": [("Präsens, Imperfekt oder Futur?", "Tippe auf das richtige Tempus. Hier sind extra viele Fallen dabei!", '<div class="box" data-trainer="which"></div>'),
         ("Alles gemischt bilden", "Jetzt alle Verben durcheinander. Tippe die Futurform ein.", '<div class="box" data-trainer="build" data-set="all"></div>')],
 }
@@ -663,8 +732,8 @@ def main():
     # Start
     b = f'<h1>Latein</h1>\n<p class="sub">Lateinarbeit Nr. 2 am {ARBEIT} · Lektion 13: Aeneas in Italien</p>\n'
     b += '<div class="box merke"><h3>So lernst du</h3><p>Mach die Themen <b>der Reihe nach</b>. Jedes Thema ist eine eigene Seite: erst lesen, dann Karten, dann üben. Unten tippst du auf <b>„Fertig ✓“</b>.</p>'
-    b += '<p><b>Plan:</b> Montag 1–3 · Dienstag 4–6 · Mittwoch 7, Großes Quiz und Probe-Arbeit.</p>'
-    b += '<p><b>Wenig Zeit?</b> Dann mach unbedingt <b>2 Gespenst</b>, <b>3 Kamel</b>, <b>5 Achtung!</b> und <b>7 Aeneas</b>.</p><p class="meta" id="st-left"></p></div>\n'
+    b += '<p><b>Plan:</b> Montag 1–3 · Dienstag 4–6 · Mittwoch 7–8, Großes Quiz und Probe-Arbeit.</p>'
+    b += '<p><b>Wenig Zeit?</b> Dann mach unbedingt <b>2 Vokabeln</b>, <b>3 Gespenst</b>, <b>4 Kamel</b>, <b>6 Achtung!</b> und <b>8 Aeneas</b>.</p><p class="meta" id="st-left"></p></div>\n'
     for i, s in enumerate(STEPS):
         b += f'<a class="step" data-step="{s["id"]}" href="{s["file"]}"><span class="num">{i+1}</span><span class="stxt"><b>{s["title"]}</b><span class="meta"> · {s["dur"]}</span><br><span class="meta">{s["desc"]}</span></span></a>\n'
     b += '<a class="step extra" href="sketchnote.html"><span class="num">🗺️</span><span class="stxt"><b>Sketchnote: alles auf einen Blick</b><br><span class="meta">Das ganze Thema auf einer Seite, mit PDF zum Ausdrucken.</span></span></a>\n'
