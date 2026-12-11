@@ -873,7 +873,7 @@ def main():
     for f in os.listdir(OUT):  # alte Englisch-Dateien entfernen
         os.remove(os.path.join(OUT, f))
     # Start
-    b = '<h1>Englisch</h1>\n<p class="sub">Klassenarbeit am Montag, 7.12. · Teil I: Hören und Lesen · Teil II: Schreiben (diary entry)</p>\n'
+    b = '<h1>Englisch</h1>\n<p class="sub">Nachschreiben am Montag, 14.12. · Teil I: Hören und Lesen · Teil II: Schreiben (diary entry)</p>\n'
     b += '<div class="box merke"><h3>So lernst du</h3><p>Mach die Themen <b>der Reihe nach</b>. Jedes Thema ist eine eigene Seite: erst lesen, dann Karten, dann Quiz. Unten tippst du auf <b>„Fertig ✓“</b>.</p>'
     b += '<p><b>Wenig Zeit?</b> Dann mach unbedingt <b>1 Aufbau</b>, <b>7 if-Sätze</b>, <b>8 Fehler</b> und <b>11 Schreiben</b>.</p><p class="meta" id="st-left"></p></div>\n'
     for i, s in enumerate(STEPS):
