@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Das Formeldreieck – Mathe</title>
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=1">
+</head>
+<body data-page="m3">
+<nav class="noprint" aria-label="Themen"><div class="wrap">
+  <a href="../index.html">← Fächer</a>
+  <a href="index.html">🏠 Start</a>
+  <a href="anteile.html">1 Anteile</a>
+  <a href="woerter.html">2 Pellworm</a>
+  <a href="dreieck.html" aria-current="page">3 Dreieck</a>
+  <a href="prozentwert.html">4 Pw</a>
+  <a href="prozentsatz.html">5 p%</a>
+  <a href="grundwert.html">6 Gw</a>
+  <a href="dreisatz.html">7 Dreisatz</a>
+  <a href="schaetzen.html">8 Schätzen</a>
+  <a href="buch.html">9 Buch-Lösungen</a>
+  <a href="gemischt.html">10 Großes Quiz</a>
+  <a href="probe.html">11 Probe-Arbeit</a>
+  <a href="sketchnote.html">🗺️ Sketchnote</a>
+  <a href="zuordnungen.html">↺ Zuordnungen</a>
+</div></nav>
+<main><div class="wrap">
+<p class="crumb">Thema 3 von 9</p>
+<h1>Das Formeldreieck</h1>
+<h2 class="part"><span class="num">1</span> Lesen</h2>
+<p class="hint">Lies alles einmal in Ruhe durch.</p>
+
+<div class="box merke"><h3>Das Formeldreieck zur %-Rechnung (Heft, 3.12.)</h3>
+<div class="fd fd-static" aria-label="Formeldreieck: oben Pw, Bruchstrich, unten p% mal Gw"><div class="fd-tri"></div><span class="fd-top">Pw</span><div class="fd-line"></div><span class="fd-l">p%</span><span class="fd-dot">·</span><span class="fd-r">Gw</span></div>
+<p class="meta" style="text-align:center">Pellworm oben, p% Gegenwind unten. Der Strich in der Mitte ist ein Bruchstrich.</p>
+<p><b>Also:</b></p>
+<p class="big"><b class="r-pw">Pw</b> = <b class="r-ps">p%</b> · <b class="r-gw">Gw</b><br><b class="r-ps">p%</b> = <b class="r-pw">Pw</b> : <b class="r-gw">Gw</b><br><b class="r-gw">Gw</b> = <b class="r-pw">Pw</b> : <b class="r-ps">p%</b></p>
+<p><b>Abgesehen davon: Dreisatz geht IMMER!</b> 🙂</p></div>
+<div class="box"><h3>So benutzt du das Dreieck</h3>
+<ol><li>Überleg, was <b>gesucht</b> ist.</li>
+<li><b>Halte es mit dem Finger zu.</b></li>
+<li>Was übrig bleibt, ist die Formel:<br>Zwei Sachen <b>nebeneinander</b> heißt <b>mal</b>.<br>Eine Sache <b>über</b> der anderen heißt <b>geteilt</b>.</li></ol></div>
+<div class="box warn"><h3>Achtung beim Rechnen mit p%</h3>
+<p>Mit <b class="r-ps">p%</b> rechnest du als <b>Dezimalzahl</b>: 40 % = 0,4 · 7 % = 0,07 · 12,5 % = 0,125.</p>
+<p>Und wenn du <b class="r-ps">p%</b> ausrechnest, kommt eine Dezimalzahl heraus. Die musst du noch <b>in Prozent umrechnen</b>: 0,4 → 40 %.</p></div>
+<h2 class="part"><span class="num">2</span> Karten</h2>
+<p class="hint">Überleg dir die Antwort. Dann tippe auf die Karte.</p>
+<div id="cards"></div>
+<h2 class="part"><span class="num">3</span> Zuhalten</h2>
+<p class="hint">Probier das Dreieck aus.</p>
+<div class="box" data-trainer="dreieck"></div>
+<h2 class="part"><span class="num">4</span> Welche Formel?</h2>
+<p class="hint">Lies die Aufgabe. Welche Formel brauchst du? Du musst noch nicht rechnen.</p>
+<div class="box" data-trainer="formel"></div>
+<h2 class="part"><span class="num">5</span> Quiz</h2>
+<p class="hint">Tippe auf die richtige Antwort.</p>
+<div id="quiz"></div>
+<a class="btn big noprint" data-finish="m3" href="prozentwert.html">Fertig ✓ – weiter zu 4 Pw →</a>
+</div></main>
+<script src="app.js?v=1"></script>
+<script src="extra.js?v=1"></script>
+</body>
+</html>

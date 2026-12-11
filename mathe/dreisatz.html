@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dreisatz geht IMMER – Mathe</title>
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=1">
+</head>
+<body data-page="m7">
+<nav class="noprint" aria-label="Themen"><div class="wrap">
+  <a href="../index.html">← Fächer</a>
+  <a href="index.html">🏠 Start</a>
+  <a href="anteile.html">1 Anteile</a>
+  <a href="woerter.html">2 Pellworm</a>
+  <a href="dreieck.html">3 Dreieck</a>
+  <a href="prozentwert.html">4 Pw</a>
+  <a href="prozentsatz.html">5 p%</a>
+  <a href="grundwert.html">6 Gw</a>
+  <a href="dreisatz.html" aria-current="page">7 Dreisatz</a>
+  <a href="schaetzen.html">8 Schätzen</a>
+  <a href="buch.html">9 Buch-Lösungen</a>
+  <a href="gemischt.html">10 Großes Quiz</a>
+  <a href="probe.html">11 Probe-Arbeit</a>
+  <a href="sketchnote.html">🗺️ Sketchnote</a>
+  <a href="zuordnungen.html">↺ Zuordnungen</a>
+</div></nav>
+<main><div class="wrap">
+<p class="crumb">Thema 7 von 9</p>
+<h1>Dreisatz geht IMMER</h1>
+<h2 class="part"><span class="num">1</span> Lesen</h2>
+<p class="hint">Lies alles einmal in Ruhe durch.</p>
+
+<div class="box merke"><h3>%-Rechnung als Dreisatz (Heft)</h3>
+<p><b>a)</b> <b class="r-ps">p%</b> ist gegeben, also ist <b class="r-pw">Pw</b> <b>oder</b> <b class="r-gw">Gw</b> gesucht. Dann berechne <b class="r-pw">Pw</b> bzw. <b class="r-gw">Gw</b> mit dem <b>Dreisatz</b>.</p>
+<p><b>b)</b> <b class="r-ps">p%</b> ist gesucht: Berechne <b class="r-ps">p%</b> = <b class="r-pw">Pw</b> : <b class="r-gw">Gw</b> und rechne in % um.</p>
+<p>Der Trick ist wie bei den Zuordnungen: <b>Erst auf 1 % runterrechnen, dann hoch.</b> Und in beiden Spalten machst du immer <b>dasselbe</b>, weil Prozent und Wert proportional sind.</p></div>
+<div class="box"><h3>Prozentwert mit Dreisatz: 40 % von 200 €</h3>
+<table class="ds"><tr><th>Prozent</th><th>Wert</th></tr><tr><td>100 %</td><td><span class="r-gw">200 €</span></td></tr><tr class="op"><td>: 100 ↓</td><td>↓ : 100</td></tr><tr><td>1 %</td><td>2 €</td></tr><tr class="op"><td>· 40 ↓</td><td>↓ · 40</td></tr><tr><td><span class="r-ps">40 %</span></td><td><span class="r-pw"><b>80 €</b></span></td></tr></table>
+<p>Oben steht immer der Grundwert bei 100 %.</p></div>
+<div class="box"><h3>Grundwert mit Dreisatz: der Tank (Buch S. 64, Nr. 7)</h3>
+<p>Der Tank ist noch zu 25 % voll. Herr Krause tankt <span class="r-pw">54 ℓ</span>, dann ist er voll. Die 54 ℓ sind also 100 % − 25 % = <span class="r-ps">75 %</span>.</p>
+<table class="ds"><tr><th>Prozent</th><th>Wert</th></tr><tr><td><span class="r-ps">75 %</span></td><td><span class="r-pw">54 ℓ</span></td></tr><tr class="op"><td>: 75 ↓</td><td>↓ : 75</td></tr><tr><td>1 %</td><td>0,72 ℓ</td></tr><tr class="op"><td>· 100 ↓</td><td>↓ · 100</td></tr><tr><td>100 %</td><td><span class="r-gw"><b>72 ℓ</b></span></td></tr></table>
+<p><b>Antwort:</b> In den Tank passen 72 ℓ.</p>
+<p class="meta">Schlauer Weg: Von 75 % durch 3 auf 25 % (18 ℓ), dann mal 4 auf 100 % (72 ℓ). Beide Wege sind richtig.</p></div>
+<h2 class="part"><span class="num">2</span> Karten</h2>
+<p class="hint">Überleg dir die Antwort. Dann tippe auf die Karte.</p>
+<div id="cards"></div>
+<h2 class="part"><span class="num">3</span> Dreisatz-Tabelle ausfüllen</h2>
+<p class="hint">Fülle die Lücken ① und ② aus. Die Rechenschritte stehen an den Pfeilen.</p>
+<div class="box" data-trainer="ds"></div>
+<h2 class="part"><span class="num">4</span> Quiz</h2>
+<p class="hint">Tippe auf die richtige Antwort.</p>
+<div id="quiz"></div>
+<a class="btn big noprint" data-finish="m7" href="schaetzen.html">Fertig ✓ – weiter zu 8 Schätzen →</a>
+</div></main>
+<script src="app.js?v=1"></script>
+<script src="extra.js?v=1"></script>
+</body>
+</html>
